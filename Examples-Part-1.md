@@ -23,10 +23,11 @@
    That is, the ~call-mechanism is flexible enough to avoid some specifications.
 
    For more information, please use MSDN and other related documentation.   
-   But you can also found some examples and explanations, for example:
-        * https://github.com/3F/Conari/issues/2
-        * https://github.com/3F/DllExport/issues/30#issuecomment-289915591
-        * https://plus.google.com/+DenisKuzmin3F/posts/ShvcSgKTVCm
+   But you can also use my old an examples and explanations, for example:
+
+    * https://github.com/3F/Conari/issues/2
+    * https://github.com/3F/DllExport/issues/30#issuecomment-289915591
+    * https://plus.google.com/+DenisKuzmin3F/posts/ShvcSgKTVCm
 
 ## Source code from Screencast
 
