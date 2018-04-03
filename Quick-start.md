@@ -4,7 +4,7 @@
 
 > *[How to (Screencast)](https://www.youtube.com/watch?v=sBWt-KdQtoc)*
 
-~~~---~~~
+~ ~ ~ --- ~ ~ ~
 
 
 ## Configuring the projects
@@ -19,9 +19,12 @@ Since v1.6 provides [new embeddable manager](DllExport-Manager), you can configu
 
 Now you're ready to provide exported-functions for unmanaged environments from .NET projects.
 
-## Exports
+## To start export
 
-To create your first function: Just define `DllExport` attribute for your favorite **static** methods.
+* [Managed & Unmanaged PInvoke. C++ ❤ C#](Examples-Part-1).
+* [🔀 Complex types (like structures) and Strings between unmanaged and managed env](Examples-Part-2).
+
+For creating your first function: Just define `DllExport` attribute for your favorite **static** methods.
 
 For example:
 
@@ -50,17 +53,18 @@ You can also define specific calling convention and custom name:
 
 ## What types ?
 
-Do not use complex types for arguments & for return value. 
+Do not use complex types for arguments & for return value.
 
 Only primitive types.
 
-You should use pointer to allocated data for complex types if you need. 
+You should use pointer to allocated data for complex types if you need.
 
 For example, `IntPtr` instead of `String`.
 
 Related:
 
+* [Examples Part-1](Examples-Part-1)
+* **[Examples Part-2](Examples-Part-2)**
 * [Issue 25](https://github.com/3F/DllExport/issues/25)
 * [Issue 30](https://github.com/3F/DllExport/issues/30)
-* [Conari](https://github.com/3F/Conari)
-
+* **[Conari](https://github.com/3F/Conari)**
