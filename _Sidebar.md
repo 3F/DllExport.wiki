@@ -1,7 +1,7 @@
 `🗎`
 
 * 🗎 [[Home]]
-* 🗎 [[Quick start]] ([**[+]**📹](https://www.youtube.com/watch?v=sBWt-KdQtoc))
+* 🗎 [[Quick start]] ([+📹](https://www.youtube.com/watch?v=sBWt-KdQtoc))
   * 🗎 [Configuring the projects](Quick-start#configuring-the-projects)
   * 🗎 [First function](Quick-start#to-start-export)
   * 🗎 [About types](Quick-start#what-types-)
@@ -9,8 +9,8 @@
 `Examples`
 
 
-* 🗎 [C++ ❤ C#. Part-1](Examples-Part-1) ([**[+]**📹](https://www.youtube.com/watch?v=9Hyg3_WE9Ks))
-* 🗎 [Strings & struct. Part-2](Examples-Part-2) ([**[+]**📹](https://www.youtube.com/watch?v=QXMj9-8XJnY))
+* 🗎 [C++ ❤ C#. Part-1](Examples-Part-1) ([+📹](https://www.youtube.com/watch?v=9Hyg3_WE9Ks))
+* 🗎 [String & struct. Part-2](Examples-Part-2) ([+📹](https://www.youtube.com/watch?v=QXMj9-8XJnY))
 
 `🗔`
 
