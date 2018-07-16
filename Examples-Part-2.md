@@ -1,20 +1,22 @@
 # Complex types and Strings between unmanaged and managed environments
 
-[(Screencast) C++, C#, Java 🔀 Complex types (like structures) and Strings between unmanaged and managed env. Part-2](https://www.youtube.com/watch?v=QXMj9-8XJnY)
+[(Screencast) 🔀 Complex types and Strings between unmanaged and managed env. [native C++/C#/Java] :: Part2](https://www.youtube.com/watch?v=QXMj9-8XJnY)
 
-* [00:10](https://www.youtube.com/watch?v=QXMj9-8XJnY&t=10s) - Passing Unicode strings from C# to C++. Samples for arguments and for the return value.
-* [05:21](https://www.youtube.com/watch?v=QXMj9-8XJnY&t=321s) - Passing complex types from C# to C++. Samples for structures.
-* [08:42](https://www.youtube.com/watch?v=QXMj9-8XJnY&t=522s) - Passing arrays from C++ to C#.
+
+* [00:10](https://www.youtube.com/watch?v=QXMj9-8XJnY&t=10s) - Passing Unicode strings from C# to unmanaged C++ ((host side)). Samples for arguments and for the return value.
+* [05:21](https://www.youtube.com/watch?v=QXMj9-8XJnY&t=321s) - Passing complex types from C# to unmanaged C++ ((host side)). Samples for structures.
+* [08:42](https://www.youtube.com/watch?v=QXMj9-8XJnY&t=522s) - Passing arrays from unmanaged C++ ((host side)) to C#.
 * [11:33](https://www.youtube.com/watch?v=QXMj9-8XJnY&t=693s) - By the way, How to debug at runtime both managed + unmanaged environments. ~(.NET Clr & native unmanaged C++)
-* [12:27](https://www.youtube.com/watch?v=QXMj9-8XJnY&t=747s) - Passing multidimensional arrays from C++ to C#.
-* [14:22](https://www.youtube.com/watch?v=QXMj9-8XJnY&t=862s) - Passing Unicode strings from C++ to C#.
-* [16:23](https://www.youtube.com/watch?v=QXMj9-8XJnY&t=983s) - Passing complex types from C++ to C#. Samples for structures.
-* [22:47](https://www.youtube.com/watch?v=QXMj9-8XJnY&t=1367s) - Passing arrays to C# from Java. Do it anywhere.
+* [12:27](https://www.youtube.com/watch?v=QXMj9-8XJnY&t=747s) - Passing multidimensional arrays from C++ ((host side)) to C#.
+* [14:22](https://www.youtube.com/watch?v=QXMj9-8XJnY&t=862s) - Passing Unicode strings from C++ to C# ((host side)).
+* [16:23](https://www.youtube.com/watch?v=QXMj9-8XJnY&t=983s) - Passing complex types from C++ to C# ((host side)). Samples for structures.
+* [20:50](https://www.youtube.com/watch?v=QXMj9-8XJnY&t=1250s) - An alternative. Native C/C++ structures without declaration. Manual accessing at runtime.
+* [22:47](https://www.youtube.com/watch?v=QXMj9-8XJnY&t=1367s) - Passing arrays to C# from Java ((host side)). Do it anywhere.
 
-* @ [24:34](https://www.youtube.com/watch?v=QXMj9-8XJnY&t=1474s) just for fun, I mean, how it can be also without information about size. Think different -_*
+* @ [24:34](https://www.youtube.com/watch?v=QXMj9-8XJnY&t=1474s) how it can be implemented without information about size. Think different -_*
 
 
-## Source code from Screencast
+## Raw Source code from Screencast
 
 ### First way
 
@@ -247,7 +249,7 @@ using(var l = new ConariL(@"D:\Samples\PENative\x64\Debug\DllNative.dll"))
 
 # References
 
-* [**Part-1.** Managed & Unmanaged PInvoke. C++ ❤ C#](Examples-Part-1).
+* [**Part-1.** Managed & Unmanaged; PInvoke. C++ ❤ C#](Examples-Part-1).
 * [Conari](https://github.com/3F/Conari).
 * [JNA](https://github.com/java-native-access/jna).
 * You can also use my old an explanation, for example, from here:

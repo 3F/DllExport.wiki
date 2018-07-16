@@ -1,19 +1,18 @@
 # Managed & Unmanaged PInvoke. C++ ❤ C# #
 
-[(Screencast) Managed & Unmanaged PInvoke. C++ ❤ C# /Part-1](https://www.youtube.com/watch?v=9Hyg3_WE9Ks)
+[(Screencast) Managed & Unmanaged; PInvoke. C++ ❤ C# /Part-1](https://www.youtube.com/watch?v=9Hyg3_WE9Ks)
 
-
-* [00:06](https://www.youtube.com/watch?v=9Hyg3_WE9Ks&t=6s) - Declaring something from managed C# into unmanaged env like for native C++ below.
+* [00:06](https://www.youtube.com/watch?v=9Hyg3_WE9Ks&t=6s) - Declaring something from managed C# into unmanaged env ((host side)) like for native C++ below.
 * [01:31](https://www.youtube.com/watch?v=9Hyg3_WE9Ks&t=91s) - By the way, Checking the exports from C# dll via available pe-viewer.
 * [02:20](https://www.youtube.com/watch?v=9Hyg3_WE9Ks&t=140s) - To use managed code directly in our native unmanaged C++.
 * [03:48](https://www.youtube.com/watch?v=9Hyg3_WE9Ks&t=228s) - By the way, we can also try to understand where each function can be found after loading module into memory by its address (RVA) from pe-records about ... [IMAGE_EXPORT_DIRECTORY](https://github.com/3F/Conari/blob/c676f47e1f685bcd1f77d0fedd950544e4936cfa/Conari/PE/WinNT/IMAGE_EXPORT_DIRECTORY.cs).
-* [05:19](https://www.youtube.com/watch?v=9Hyg3_WE9Ks&t=319s) - Declaring something from unmanaged C++ for using inside managed C# below. By the way:
+* [05:19](https://www.youtube.com/watch?v=9Hyg3_WE9Ks&t=319s) - Declaring something from unmanaged C++ for using inside managed C# ((host side)) below. By the way:
   * we'll use C-mangling just for convenience at least for this examples.
   * we still use exe module, just for fun, but do not forget about init CRT for other code.
 
 
-* [06:14](https://www.youtube.com/watch?v=9Hyg3_WE9Ks&t=374s) - By the way, we'll use [Conari](https://github.com/3F/Conari) for binding any native or binary data. Which is also used in [ [Part-2](Examples-Part-2) ] for examples with complex types (like structures) or strings.
-* [08:19](https://www.youtube.com/watch?v=9Hyg3_WE9Ks&t=499s) - Something ... two from unmanaged C++. But now there is used native dll module instead of exe.
+* [06:14](https://www.youtube.com/watch?v=9Hyg3_WE9Ks&t=374s) - By the way, we'll use [Conari](https://github.com/3F/Conari) for binding any native or binary data. Which also used in [ [Part-2](Examples-Part-2) ] for examples with complex types (like structures) or strings.
+* [08:19](https://www.youtube.com/watch?v=9Hyg3_WE9Ks&t=499s) - Something ... two from unmanaged C++. But now there used a native dll module instead of exe.
 
 * @ [02:24](https://www.youtube.com/watch?v=9Hyg3_WE9Ks&t=144s) Means a two things:
 
@@ -29,7 +28,7 @@
     * https://github.com/3F/DllExport/issues/30#issuecomment-289915591
     * https://plus.google.com/+DenisKuzmin3F/posts/ShvcSgKTVCm
 
-## Source code from Screencast
+## Raw Source code from Screencast
 
 ### First way
 

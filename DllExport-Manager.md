@@ -9,6 +9,45 @@ Now you can easily use our tool via lightweight embeddable manager for all your 
 
 * **[DllExport Manager. Q/A](DllExport-Manager-Q-A)** - *Why we did it / Is this cross-platform solution / Does this provide ...*
 
+## URIs. Remote and local servers
+
+Our manager provides two important keys to control the sources for packages: `-server` and `-pkg-link`.
+
+*Please note, the full specifications for URIs are documented in RFC 2396, RFC 2732, RFC 3986, RFC 3987.*
+
+For both commands you should specify hostname or IPv4 or IPv6 (via square brackets, like  `http://[::1]`) for specified protocol.
+
+
+The most popular samples:
+
+Over http:
+
+* `http://`server/
+* `https://`server/
+
+Over ftp:
+
+* `ftp://`server/
+* `ftp://`login@server/
+* `ftp://`login:pwd@server/
+
+Local path:
+
+* `file:///`D:/path/
+
+
+The default server for our packages (at July 2018): https://www.nuget.org/
+
+But you can also use `-pkg-link` for direct linking to packages without nuget server:
+
+```
+DllExport -pkg-link <link_to_.nupkg> -action Configure
+```
+
+# Proxy
+
+`...`
+
 ## Useful scripts and commands
 
 ### To use custom package before executing the official
@@ -20,3 +59,90 @@ It was solution from here: https://github.com/3F/DllExport/issues/65#issuecommen
 It will use `{path_to.nupkg}` just for configuring. Then it will update settings to use selected package again (latest official).
 
 ...
+
+
+## Console
+
+Copy of **v1.6.0.58978 [ 77afe4b ]**
+
+```
+DllExport - v1.6.0.58978 [ 77afe4b ]
+Copyright (c) 2009-2015  Robert Giesecke
+Copyright (c) 2016-2017  Denis Kuzmin [ entry.reg@gmail.com :: github.com/3F ]
+
+Distributed under the MIT license
+https://github.com/3F/DllExport
+Wizard - based on hMSBuild logic and includes GetNuTool core - https://github.com/3F
+
+
+Usage: DllExport [args to DllExport] [args to GetNuTool core]
+------
+
+Arguments:
+----------
+ -action {type}        - Specified action for Wizard. Where {type}:
+                          * Configure - To configure DllExport for specific projects.
+                          * Update    - To update pkg reference for already configured projects.
+                          * Restore   - To restore configured DllExport.
+
+ -sln-dir {path}       - Path to directory with .sln files to be processed.
+ -sln-file {path}      - Optional predefined .sln file to process via the restore operations etc.
+ -metalib {path}       - Relative path from PkgPath to DllExport meta library.
+ -dxp-target {path}    - Relative path to .target file of the DllExport.
+ -dxp-version {num}    - Specific version of DllExport. Where {num}:
+                          * Versions: 1.6.0 ...
+                          * Keywords:
+                            `actual` to use unspecified local version or to get latest available;
+
+ -msb {path}           - Full path to specific msbuild.
+ -packages {path}      - A common directory for packages.
+ -server {url}         - Url for searching remote packages.
+ -pkg-link {uri}       - Direct link to package from the source via specified URI.
+ -mgr-up               - Updates this manager to version from '-dxp-version'.
+ -wz-target {path}     - Relative path to .target file of the Wizard.
+ -pe-exp-list {module} - To list all available exports from PE32/PE32+ module.
+ -eng                  - Try to use english language for all build messages.
+ -GetNuTool {args}     - Access to GetNuTool core. https://github.com/3F/GetNuTool
+ -debug                - To show additional information.
+ -version              - Displays version for which (together with) it was compiled.
+ -build-info           - Displays actual build information from selected DllExport.
+ -help                 - Displays this help. Aliases: -help -h -?
+
+
+--------
+Samples:
+--------
+ DllExport -action Configure
+ DllExport -action Restore -sln-file "Conari.sln"
+
+ DllExport -build-info
+ DllExport -restore -sln-dir -sln-dir ..\ -debug
+
+ DllExport -GetNuTool -unpack
+ DllExport -GetNuTool /p:ngpackages="Conari;regXwild"
+ DllExport -pe-exp-list bin\Debug\regXwild.dll
+
+```
+
+### Usage in details
+
+Please note: You do not need to call manually DllExport.bat after initial configuration. It still will be **automatically** for `-action Restore` command etc.
+
+
+* To install/uninstall or to reconfigure your projects:
+
+```
+DllExport -action Configure
+```
+
+* To upgrade already used version:
+
+```
+DllExport -action Update
+```
+
+* To manually restore package (It should be automatically restored by any Build operation for your configured projects. But if you need, use this):
+
+```
+DllExport -action Restore
+```
