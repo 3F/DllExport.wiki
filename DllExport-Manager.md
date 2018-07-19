@@ -44,6 +44,25 @@ But you can also use `-pkg-link` for direct linking to packages without nuget se
 DllExport -pkg-link <link_to_.nupkg> -action Configure
 ```
 
+# Offline versions
+
+We also provide configured offline version that's already ready for you projects without internet connection at all.
+
+* Just unpack the contents of the archive into solution folder, and use the same commands as for basic manager.
+
+Please note:
+
+* Offline version distributed as `.zip` archive with common compression by `Deflate` algorithm. Prefix/Postfix will contain the 'offline' word.
+* Inside, `packages.offline` directory contains an offline version of the .NET DllExport package, and this does not require internet connection for any build. This means that manager is already configured for already received package inside that folder through `DllExport.bat` wrapper in upper level of this archive.
+* Use the same commands to this wrapper as for the classic version, for example: `DllExport -action Configure`
+
+# DllExport_Configure.bat
+
+Just contains the `-action Configure` command for your convenience. Feel free to remove it if you don't need this file.
+
+Or get this from our releases if, on the contrary, you need it: https://github.com/3F/DllExport/releases
+
+
 # Proxy
 
 `...`
