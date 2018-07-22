@@ -28,12 +28,14 @@ Over http:
 Over ftp:
 
 * `ftp://`server/
-* `ftp://`login@server/
-* `ftp://`login:pwd@server/
+* `ftp://`usr@server/
+* `ftp://`usr:pwd@server/
 
 Local path:
 
 * `file:///`D:/path/
+* D:/path/
+* D:\\\path\\\
 
 
 The default server for our packages (at July 2018): https://www.nuget.org/
@@ -65,9 +67,29 @@ Or get this from our releases if, on the contrary, you need it: https://github.c
 
 # Proxy
 
-`...`
+[ v1.6.1+ ]
+
+Use `-proxy` key to configure connection via proxy server.
+
+The common format: 
+
+```
+[usr[:pwd]@]host[:port]
+```
+
+Samples:
+
+* DllExport -proxy `10.0.2.15` ...
+* DllExport -proxy `10.0.2.15:7428` ...
+* DllExport -proxy `guest@10.0.2.15:7428` ...
+* DllExport -proxy `guest:1234@10.0.2.15:7428` ...
+
 
 ## Useful scripts and commands
+
+### To configure via custom package
+
+`DllExport -pkg-link {url_to_nupkg} -action Configure`
 
 ### To use custom package before executing the official
 
