@@ -85,6 +85,18 @@ Samples:
 * DllExport -proxy `guest:1234@10.0.2.15:7428` ...
 
 
+## Changing package version
+
+Please note: For actual changing, you should remove old used package (e.g. ~ `rmdir /S/Q packages\DllExport`) before new. Otherwise, it will be still used as an cached package for your new commands. 
+
+* Use `-build-info` & `-version` key to be sure.
+* v1.6.1+ Also provides `-force` key to remove it automatically:
+
+```
+DllExport -mgr-up -force -dxp-version 1.6.1
+```
+
+
 ## Useful scripts and commands
 
 ### To configure via custom package
