@@ -97,7 +97,34 @@ DllExport -mgr-up -force -dxp-version 1.6.1
 ```
 
 
-## Useful scripts and commands
+## Scripts and commands
+
+### Basic 
+
+
+#### Upgrading
+
+* To upgrade already used version:
+
+```
+DllExport -action Update [{server/version/pkg-link}]
+```
+
+* For upgrading together with manager:
+
+```
+DllExport -action Update -mgr-up [{server/version/pkg-link}]
+```
+
+
+#### Restoring remote package
+
+* To manually restore package (**It should be automatically** restored by any Build operation for your configured projects. But if you need, use this):
+```
+DllExport -action Restore
+```
+
+*You can also find our `offline` versions from releases.*
 
 ### To configure via custom package
 
