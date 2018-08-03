@@ -5,6 +5,10 @@ We finally changed distribution of our packages starting with [v1.6 release](htt
 
 Now you can easily use our tool via lightweight embeddable manager for all your amazing things.
 
+## Nightly builds
+
+Please note, the manager from any nightly builds will still point to **latest stable public** package. Therefore, you need to select custom package via `-server` or `-pkg-link` to test specific build. You can find about this in current documentation. To be sure: `-build-info` should point to related sha1 number.
+
 ## Q/A list
 
 * **[DllExport Manager. Q/A](DllExport-Manager-Q-A)** - *Why we did it / Is this cross-platform solution / Does this provide ...*
@@ -43,10 +47,10 @@ The default server for our packages (at July 2018): https://www.nuget.org/
 But you can also use `-pkg-link` for direct linking to packages without nuget server:
 
 ```
-DllExport -pkg-link <link_to_.nupkg> -action Configure
+DllExport -action Configure -pkg-link <link_to_.nupkg>
 ```
 
-# Offline versions
+## Offline versions
 
 We also provide configured offline version that's already ready for you projects without internet connection at all.
 
@@ -56,16 +60,17 @@ Please note:
 
 * Offline version distributed as `.zip` archive with common compression by `Deflate` algorithm. Prefix/Postfix will contain the 'offline' word.
 * Inside, `packages.offline` directory contains an offline version of the .NET DllExport package, and this does not require internet connection for any build. This means that manager is already configured for already received package inside that folder through `DllExport.bat` wrapper in upper level of this archive.
-* Use the same commands to this wrapper as for the classic version, for example: `DllExport -action Configure`
+* Use the same commands to this wrapper as for the classic version, for example: `DllExport -action Configure`. But also note, some commands that are related to online version cannot be applied to offline package.
 
-# DllExport_Configure.bat
+
+## DllExport_Configure.bat
 
 Just contains the `-action Configure` command for your convenience. Feel free to remove it if you don't need this file.
 
 Or get this from our releases if, on the contrary, you need it: https://github.com/3F/DllExport/releases
 
 
-# Proxy
+## Proxy
 
 [ v1.6.1+ ]
 
@@ -85,39 +90,35 @@ Samples:
 * DllExport -proxy `guest:1234@10.0.2.15:7428` ...
 
 
-## Changing package version
+## Basic Commands
 
-Please note: For actual changing, you should remove old used package (e.g. ~ `rmdir /S/Q packages\DllExport`) before new. Otherwise, it will be still used as an cached package for your new commands. 
+### Configuring projects
 
-* Use `-build-info` & `-version` key to be sure.
-* v1.6.1+ Also provides `-force` key to remove it automatically:
+* To install/uninstall or to reconfigure your projects:
 
 ```
-DllExport -mgr-up -force -dxp-version 1.6.1
+DllExport -action Configure [{server/version/pkg-link}]
 ```
 
+* Detailed screencast: https://www.youtube.com/watch?v=sBWt-KdQtoc
 
-## Scripts and commands
+### Updating
 
-### Basic 
-
-
-#### Upgrading
-
-* To upgrade already used version:
+* To update already configured version by the new package:
 
 ```
 DllExport -action Update [{server/version/pkg-link}]
 ```
 
-* For upgrading together with manager:
+Note: `-action Update {..keys..}` will also add this keys when restoring for build. You also can, for example: `-force`, `-mgr-up` ...
+
+* Force upgrading together with manager (**recommended**):
 
 ```
-DllExport -action Update -mgr-up [{server/version/pkg-link}]
+DllExport -action Upgrade [{server/version/pkg-link}]
 ```
 
-
-#### Restoring remote package
+### Restoring remote package
 
 * To manually restore package (**It should be automatically** restored by any Build operation for your configured projects. But if you need, use this):
 ```
@@ -126,9 +127,83 @@ DllExport -action Restore
 
 *You can also find our `offline` versions from releases.*
 
-### To configure via custom package
+### Receiving new package version
 
-`DllExport -pkg-link {url_to_nupkg} -action Configure`
+Please note: For actual receiving, you should remove old used package (e.g. ~ `rmdir /S/Q packages\DllExport`) before new. Otherwise, it will be still used as an cached package for your new commands. 
+
+* Use `-build-info` & `-version` key to be sure.
+* **v1.6.1+** Also provides `-force` key to remove it automatically, for example:
+
+```
+DllExport -mgr-up -force -dxp-version 1.6.1
+```
+
+### Automation
+
+[ v1.6.1+ ] Provides additional actions for portable configuration, for recover broken references, and for some other related automation.
+
+* `Export / Recover / Unset`
+
+#### External storage
+
+Initial v1.6 already provides optional external storage for your configuration data and more.
+This should be placed into solution folder as an `.net.dllexport.targets` file after selecting related option from `-action Configure`.
+
+Modern v1.6.1+ now also provides `-action Export` to generate or update this file from console.
+
+#### -action Export
+
+This action will create or update you external storage that was described above. 
+
+```
+DllExport -action Export
+```
+
+*This command is also required for old config from 1.6 version if you plan to use together with `Recover` or `Unset` actions.*
+
+#### -action Recover
+
+Will try to recover one or more missed references with your projects by external storage. For non-configured solution it can be considered as an **Import feature.**
+
+```
+DllExport -action Recover
+```
+
+*Please read about [External storage](#external-storage) above before using this command.*
+
+#### -action Unset
+
+Removing/Disabling our tool and its references with your specified projects by external storage.
+However, this will not affect the external storage itself. Thus, you can still use this for `Recover` action.
+
+```
+DllExport -action Unset
+```
+
+*Please read about [External storage](#external-storage) above before using this command.*
+
+## Samples
+
+### Updating to specific version from nuget server
+
+
+* To update package for already configured projects:
+
+```
+DllExport -action Update -dxp-version 1.6.1 
+```
+
+* Force upgrading together with manager (**recommended**):
+
+```
+DllExport -action Upgrade -dxp-version 1.6.1
+```
+
+### To configure via custom package for -pkg-link
+
+```
+DllExport -action Configure -pkg-link {url_to_nupkg}
+```
 
 ### To use custom package before executing the official
 
@@ -204,25 +279,3 @@ Samples:
 
 ```
 
-### Usage in details
-
-Please note: You do not need to call manually DllExport.bat after initial configuration. It still will be **automatically** for `-action Restore` command etc.
-
-
-* To install/uninstall or to reconfigure your projects:
-
-```
-DllExport -action Configure
-```
-
-* To upgrade already used version:
-
-```
-DllExport -action Update
-```
-
-* To manually restore package (It should be automatically restored by any Build operation for your configured projects. But if you need, use this):
-
-```
-DllExport -action Restore
-```
