@@ -7,7 +7,7 @@ Now you can easily use our tool via lightweight embeddable manager for all your 
 
 ## Nightly builds
 
-Please note, the manager from any nightly builds will still point to **latest stable public** package. Therefore, you need to select custom package via `-server` or `-pkg-link` to test specific build. You can find about this in current documentation. To be sure: `-build-info` should point to related sha1 number.
+Please note, the manager from any nightly builds will still point to **stable public** package. Therefore, you need to select custom package via `-server` or `-pkg-link` to test specific build. You can find about this in current documentation. To be sure: `-build-info` should point to related sha1 number.
 
 ## Q/A list
 
@@ -197,6 +197,12 @@ DllExport -action Update -dxp-version 1.6.1
 
 ```
 DllExport -action Upgrade -dxp-version 1.6.1
+```
+
+* To update only manager:
+
+```
+DllExport -mgr-up -dxp-version 1.6.1
 ```
 
 ### To configure via custom package for -pkg-link
