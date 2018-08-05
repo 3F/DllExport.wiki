@@ -218,12 +218,12 @@ It will use `{path_to.nupkg}` just for configuring. Then it will update settings
 
 ## Console
 
-Copy of **v1.6.0.58978 [ 77afe4b ]**
+Copy of **v1.6.1.51910 [ e6c3d30 ]**
 
 ```
-DllExport - v1.6.0.58978 [ 77afe4b ]
+DllExport - v1.6.1.51910 [ e6c3d30 ]
 Copyright (c) 2009-2015  Robert Giesecke
-Copyright (c) 2016-2017  Denis Kuzmin [ entry.reg@gmail.com :: github.com/3F ]
+Copyright (c) 2016-2018  Denis Kuzmin [ entry.reg@gmail.com :: github.com/3F ]
 
 Distributed under the MIT license
 https://github.com/3F/DllExport
@@ -239,11 +239,15 @@ Arguments:
                           * Configure - To configure DllExport for specific projects.
                           * Update    - To update pkg reference for already configured projects.
                           * Restore   - To restore configured DllExport.
+                          * Export    - To export configured projects data.
+                          * Recover   - To re-configure projects via predefined/exported data.
+                          * Unset     - To unset all data from specified projects.
+                          * Upgrade   - Aggregates an Update action with additions for upgrading.
 
  -sln-dir {path}       - Path to directory with .sln files to be processed.
  -sln-file {path}      - Optional predefined .sln file to process via the restore operations etc.
  -metalib {path}       - Relative path from PkgPath to DllExport meta library.
- -dxp-target {path}    - Relative path to .target file of the DllExport.
+ -dxp-target {path}    - Relative path to entrypoint wrapper of the main core.
  -dxp-version {num}    - Specific version of DllExport. Where {num}:
                           * Versions: 1.6.0 ...
                           * Keywords:
@@ -252,9 +256,11 @@ Arguments:
  -msb {path}           - Full path to specific msbuild.
  -packages {path}      - A common directory for packages.
  -server {url}         - Url for searching remote packages.
+ -proxy {cfg}          - To use proxy. The format: [usr[:pwd]@]host[:port]
  -pkg-link {uri}       - Direct link to package from the source via specified URI.
+ -force                - Aggressive behavior, e.g. like removing pkg when updating.
  -mgr-up               - Updates this manager to version from '-dxp-version'.
- -wz-target {path}     - Relative path to .target file of the Wizard.
+ -wz-target {path}     - Relative path to entrypoint wrapper of the main wizard.
  -pe-exp-list {module} - To list all available exports from PE32/PE32+ module.
  -eng                  - Try to use english language for all build messages.
  -GetNuTool {args}     - Access to GetNuTool core. https://github.com/3F/GetNuTool
@@ -269,6 +275,7 @@ Samples:
 --------
  DllExport -action Configure
  DllExport -action Restore -sln-file "Conari.sln"
+ DllExport -proxy guest:1234@10.0.2.15:7428 -action Configure
 
  DllExport -build-info
  DllExport -restore -sln-dir -sln-dir ..\ -debug
