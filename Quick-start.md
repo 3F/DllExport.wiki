@@ -9,20 +9,20 @@
 
 ## Configuring the projects
 
-Since v1.6 provides [new embeddable manager](DllExport-Manager), you can configure your projects in a few seconds by the following steps below.
+Since v1.6 provides [new manager](DllExport-Manager), you can configure your projects in a few seconds by the following steps below. For example:
 
-1. Get [DllExport.bat](https://3F.github.io/DllExport/releases/latest/manager/)
-2. Use command `-action Configure`
-3. Select some available projects for install operations and configure this as you need.
-4. (optional) Define storage for settings.
+1. Get [DllExport.bat](https://3F.github.io/DllExport/releases/latest/manager/) into solution folder.
+2. Use command [`-action Configure`](https://github.com/3F/DllExport/wiki/DllExport-Manager#configuring-projects) 
+    * Or just click [DllExport_Configure.bat](https://github.com/3F/DllExport/releases/latest) if you can't above.
+3. Select some available projects for install operation, then configure this as you need.
+4. (optional) Define storage for your settings to get [more automation](https://github.com/3F/DllExport/wiki/DllExport-Manager#automation).
 4. Click [Apply].
 
-Now you're ready to provide exported-functions for unmanaged environments from .NET projects.
+Now you're ready to provide exported-functions for unmanaged environments from your managed .NET projects.
 
 ## To start export
 
-* [Managed & Unmanaged PInvoke. C++ ❤ C#](Examples-Part-1).
-* [🔀 Complex types (like structures) and Strings between unmanaged and managed env](Examples-Part-2).
+* [Basic examples for C++ and C#](Examples-Part-1).
 
 For creating your first function: Just define `DllExport` attribute for your favorite **static** methods.
 
@@ -51,20 +51,29 @@ You can also define specific calling convention and custom name:
 ```
 
 
-## What types ?
+## About data types
 
-Do not use complex types for arguments & for return value.
+Since this operates under PInvoke, you should try to use only primitive/scalar types. It will be used anyway through internal marshaling, however, non-scalar types can require additional handling like for managed strings.
 
-Only primitive types.
+Thus, you need only scalar types in arguments/return value for your happy using. Use pointer to allocated data for any complex types if you need. For example, `IntPtr` instead of `String`.
 
-You should use pointer to allocated data for complex types if you need.
+Here, you can also find how to use any structures and strings: https://www.youtube.com/watch?v=QXMj9-8XJnY ([Complex types and Strings](Examples-Part-2)).
 
-For example, `IntPtr` instead of `String`.
-
-Related:
+**Related:**
 
 * [Examples Part-1](Examples-Part-1)
 * **[Examples Part-2](Examples-Part-2)**
-* [Issue 25](https://github.com/3F/DllExport/issues/25)
-* [Issue 30](https://github.com/3F/DllExport/issues/30)
-* **[Conari](https://github.com/3F/Conari)**
+* [Conari](https://github.com/3F/Conari)
+
+
+## When Conari can help you
+
+> Conari, to me, looks like a dynamic way of doing calling c++ libraries
+
+It was developed for work with any data from unmanaged memory (including native or binary data from the heap) so it can help together with DllExport i.e. even if you have unmanaged host side that will communicate with CLR. *You can even access to complex types like structures without their declaration at all.*
+
+It also contains different wrappers for types like unmanaged structures, unmanaged strings, and so on. See related screencasts.
+
+But yes, the main features is an dynamic way of doing something with any pe-modules (exe, dll) when CLR is host side.
+
+* https://github.com/3F/Conari
