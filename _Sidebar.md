@@ -4,7 +4,8 @@
 * 🗎 [[Quick start]] ([+📹](https://www.youtube.com/watch?v=sBWt-KdQtoc))
   * 🗎 [Configuring the projects](Quick-start#configuring-the-projects)
   * 🗎 [First function](Quick-start#to-start-export)
-  * 🗎 [About types](Quick-start#what-types-)
+  * 🗎 [About types](Quick-start#about-data-types)
+* 🗎 [Export](Export)
 
 `Examples`
 

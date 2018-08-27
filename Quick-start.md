@@ -1,19 +1,13 @@
-**Start with:**
-
-[`DllExport`](https://3F.github.io/DllExport/releases/latest/manager/)` -action Configure`
-
-> *[How to (Screencast)](https://www.youtube.com/watch?v=sBWt-KdQtoc)*
-
-~ ~ ~ --- ~ ~ ~
-
 
 ## Configuring the projects
+
+[`DllExport`](https://3F.github.io/DllExport/releases/latest/manager/)` -action Configure`
 
 Since v1.6 provides [new manager](DllExport-Manager), you can configure your projects in a few seconds by the following steps below. For example:
 
 1. Get [DllExport.bat](https://3F.github.io/DllExport/releases/latest/manager/) into solution folder.
-2. Use command [`-action Configure`](https://github.com/3F/DllExport/wiki/DllExport-Manager#configuring-projects) 
-    * Or just click [DllExport_Configure.bat](https://github.com/3F/DllExport/releases/latest) if you can't above.
+2. Use command [`-action Configure`](https://github.com/3F/DllExport/wiki/DllExport-Manager#configuring-projects). *[ **[How to (Screencast) 📹](https://www.youtube.com/watch?v=sBWt-KdQtoc)** ]*
+    * Or just click [DllExport_Configure.bat](https://github.com/3F/DllExport/wiki/DllExport-Manager#dllexport_configurebat) if you can't above.
 3. Select some available projects for install operation, then configure this as you need.
 4. (optional) Define storage for your settings to get [more automation](https://github.com/3F/DllExport/wiki/DllExport-Manager#automation).
 4. Click [Apply].
@@ -22,11 +16,13 @@ Now you're ready to provide exported-functions for unmanaged environments from y
 
 ## To start export
 
-* [Basic examples for C++ and C#](Examples-Part-1).
+* 🗎 [Basic examples for C++ and C#](Examples-Part-1).
 
 For creating your first function: Just define `DllExport` attribute for your favorite **static** methods.
 
 For example:
+
+### C#
 
 ```csharp
 [DllExport]
@@ -50,6 +46,38 @@ You can also define specific calling convention and custom name:
 [DllExport("MyFunc")]
 ```
 
+### VB.NET
+
+```vbnet
+<DllExport>
+Public Shared Sub hello()
+    ' ...
+End Sub
+```
+
+```vbnet
+<DllExport>
+Public Shared Function hello(ByVal ptr As IntPtr) As Integer
+    Return 0
+End Function
+```
+
+You can also define specific calling convention and custom name:
+
+```vbnet
+<DllExport("Init", CallingConvention.Cdecl)>
+' __cdecl is the default calling convention for our library as and for C and C++ programs
+<DllExport(CallingConvention.StdCall)>
+<DllExport("MyFunc")>
+```
+
+## Namespaces
+
+You can configure our tool for any related namespaces in your projects for some additional purpose or just for your convenience in your work.
+
+**It's safe** because the final modified .net module (.dll or .exe) **will not contain** any links with our libraries.
+
+The most standardized namespace is `System.Runtime.InteropServices`. However, we recommend to isolate this within the individual project for future incompatible modification from Microsoft.
 
 ## About data types
 
@@ -57,7 +85,7 @@ Since this operates under PInvoke, you should try to use only primitive/scalar t
 
 Thus, you need only scalar types in arguments/return value for your happy using. Use pointer to allocated data for any complex types if you need. For example, `IntPtr` instead of `String`.
 
-Here, you can also find how to use any structures and strings: https://www.youtube.com/watch?v=QXMj9-8XJnY ([Complex types and Strings](Examples-Part-2)).
+Here, you can also find how to use any structures and strings: https://www.youtube.com/watch?v=QXMj9-8XJnY (wiki: 🗎 [Complex types and Strings](Examples-Part-2)).
 
 **Related:**
 
@@ -65,10 +93,9 @@ Here, you can also find how to use any structures and strings: https://www.youtu
 * **[Examples Part-2](Examples-Part-2)**
 * [Conari](https://github.com/3F/Conari)
 
-
 ## When Conari can help you
 
-> Conari, to me, looks like a dynamic way of doing calling c++ libraries
+> ... Conari, to me, looks like a dynamic way of doing calling c++ libraries
 
 It was developed for work with any data from unmanaged memory (including native or binary data from the heap) so it can help together with DllExport i.e. even if you have unmanaged host side that will communicate with CLR. *You can even access to complex types like structures without their declaration at all.*
 
@@ -77,3 +104,7 @@ It also contains different wrappers for types like unmanaged structures, unmanag
 But yes, the main features is an dynamic way of doing something with any pe-modules (exe, dll) when CLR is host side.
 
 * https://github.com/3F/Conari
+
+## .NET Core projects
+
+Our tool still does not provide support of the .net core. Thus, for today, please check that you're trying to use exactly .netfx projects if you have some problems.

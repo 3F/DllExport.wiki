@@ -67,7 +67,7 @@ Please note:
 
 Just contains the `-action Configure` command for your convenience. Feel free to remove it if you don't need this file.
 
-Or get this from our releases if, on the contrary, you need it: https://github.com/3F/DllExport/releases
+Or get this from our releases if, on the contrary, you need it: https://github.com/3F/DllExport/releases/latest
 
 
 ## Proxy
