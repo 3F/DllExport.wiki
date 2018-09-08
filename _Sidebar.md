@@ -1,21 +1,19 @@
 `🗎`
 
 * 🗎 [[Home]]
-* 🗎 [[Quick start]] ([+📹](https://www.youtube.com/watch?v=sBWt-KdQtoc))
-  * 🗎 [Configuring the projects](Quick-start#configuring-the-projects)
+* 🗎 [Quick start](Quick-start) ([+📹](https://www.youtube.com/watch?v=sBWt-KdQtoc))
+  * 🗎 [Configuring](Quick-start#configuring-the-projects)
   * 🗎 [First function](Quick-start#to-start-export)
   * 🗎 [About types](Quick-start#about-data-types)
 * 🗎 [Export](Export)
-
-`Examples`
-
-
-* 🗎 [C++ ❤ C#. Part-1](Examples-Part-1) ([+📹](https://www.youtube.com/watch?v=9Hyg3_WE9Ks))
-* 🗎 [String & struct. Part-2](Examples-Part-2) ([+📹](https://www.youtube.com/watch?v=QXMj9-8XJnY))
+* 🗎 **[Examples](Examples)**
+  * 🗎 [C++ ❤ C#](Examples-Part-1) ([+📹](https://www.youtube.com/watch?v=9Hyg3_WE9Ks))
+  * 🗎 [String & struct](Examples-Part-2) ([+📹](https://www.youtube.com/watch?v=QXMj9-8XJnY))
+  * 🗊 [Complete Examples](https://github.com/3F/Examples)
 
 `🗔`
 
-* 🗎 [[DllExport Manager]]
+* 🗎 [DllExport Manager](DllExport-Manager)
   * 🗎 [Its popular questions](DllExport-Manager-Q-A)
 
 `📂`

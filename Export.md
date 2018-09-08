@@ -5,7 +5,7 @@ Our modern tool provides an automatic checking to avoid some errors like this: h
 
 You can control this in Wizard or via `$(DllExportPeCheck)` property:
 
-![PE Check IL code](https://user-images.githubusercontent.com/3246589/32109239-d2a765da-bb3c-11e7-807d-330e7591b5fb.png)
+![PE Check IL code](https://raw.githubusercontent.com/wiki/3F/DllExport/resources/img/32109239-d2a765da-bb3c-11e7-807d-330e7591b5fb.png)
 
 * `PE Check 1:1` **0x01** bit - Will check count of all planned exports from final PE32/PE32+ module.
 * `PE Check IL code` **0x02** bit - Will check existence of all planned exports (IL code) in actual PE32/PE32+ module.
@@ -26,7 +26,7 @@ Sample:
 DllExport -pe-exp-list bin\Debug\regXwild.dll
 ```
 
-![dllexport_peviewer](https://user-images.githubusercontent.com/3246589/32109296-f44776bc-bb3c-11e7-8644-5c5120e8c1ce.png)
+![dllexport_peviewer](https://raw.githubusercontent.com/wiki/3F/DllExport/resources/img/32109296-f44776bc-bb3c-11e7-8644-5c5120e8c1ce.png)
 
 To get each function via batch scripts, try to use something like this:
 

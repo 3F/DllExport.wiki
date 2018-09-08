@@ -83,7 +83,12 @@ The most standardized namespace is `System.Runtime.InteropServices`. However, we
 
 Since this operates under PInvoke, you should try to use only primitive/scalar types. It will be used anyway through internal marshaling, however, non-scalar types can require additional handling like for managed strings.
 
-Thus, you need only scalar types in arguments/return value for your happy using. Use pointer to allocated data for any complex types if you need. For example, `IntPtr` instead of `String`.
+About **default marshaling** behavior you can read here:
+* https://docs.microsoft.com/en-us/dotnet/framework/interop/default-marshaling-behavior
+
+So you can try to use [MarshalAsAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.interopservices.marshalasattribute), e.g.: `[MarshalAs(UnmanagedType...`. Or try to use only **scalar types** in arguments/return value for your happy using. It's more powerful way to control anything. And it's enough for work **with any types**, like:
+
+* Pointer to allocated data for any complex types if you need. ~ `IntPtr` instead of `String`.
 
 Here, you can also find how to use any structures and strings: https://www.youtube.com/watch?v=QXMj9-8XJnY (wiki: 🗎 [Complex types and Strings](Examples-Part-2)).
 
@@ -105,6 +110,10 @@ But yes, the main features is an dynamic way of doing something with any pe-modu
 
 * https://github.com/3F/Conari
 
-## .NET Core projects
+## About project types
 
 Our tool still does not provide support of the .net core. Thus, for today, please check that you're trying to use exactly .netfx projects if you have some problems.
+
+## Examples
+
+* Our examples are waiting for you, here: [ [Examples](Examples) ]
