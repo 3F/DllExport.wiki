@@ -7,7 +7,7 @@ Now you can easily use our tool via lightweight embeddable manager for all your 
 
 ## Nightly builds
 
-Please note, the manager from any nightly builds will still point to **stable public** package. Therefore, you need to select custom package via `-server` or `-pkg-link` to test specific build. You can find about this in current documentation. To be sure: `-build-info` should point to related sha1 number.
+Please note, the manager from any nightly builds will point to **stable public** package. Therefore, you need to select custom package via `-server` or `-pkg-link` to test specific build. You can find about this in current documentation. To be sure: `-build-info` should point to related sha1 number.
 
 ## Q/A list
 
@@ -17,12 +17,7 @@ Please note, the manager from any nightly builds will still point to **stable pu
 
 Our manager provides two important keys to control the sources for packages: `-server` and `-pkg-link`.
 
-*Please note, the full specifications for URIs are documented in RFC 2396, RFC 2732, RFC 3986, RFC 3987.*
-
-For both commands you should specify hostname or IPv4 or IPv6 (via square brackets, like  `http://[::1]`) for specified protocol.
-
-
-The most popular samples:
+For both commands, you should specify either hostname or IPv4 or IPv6 (via square brackets, like  `http://[::1]`) for specified protocol:
 
 Over http:
 
@@ -35,11 +30,9 @@ Over ftp:
 * `ftp://`usr@server/
 * `ftp://`usr:pwd@server/
 
-Local path:
+Over URL File Format:
 
 * `file:///`D:/path/
-* D:/path/
-* D:\\\path\\\
 
 
 The default server for our packages (at July 2018): https://www.nuget.org/
@@ -50,6 +43,17 @@ But you can also use `-pkg-link` for direct linking to packages without nuget se
 DllExport -action Configure -pkg-link <link_to_.nupkg>
 ```
 
+Also, some keys (like `-pkg-link`) may support local paths:
+
+```
+DllExport -action Configure -pkg-link D:/path/DllExport.1.6.2.nupkg
+```
+
+Possible format:
+
+* absolute: `D:/path/`, `D:\path\`, `D:\\path\\`, ...
+* relative: `../path/`, `..\..\path\`,  ...
+
 ## Offline versions
 
 We also provide configured offline version that's already ready for you projects without internet connection at all.
@@ -59,7 +63,7 @@ We also provide configured offline version that's already ready for you projects
 Please note:
 
 * Offline version distributed as `.zip` archive with common compression by `Deflate` algorithm. Prefix/Postfix will contain the 'offline' word.
-* Inside, `packages.offline` directory contains an offline version of the .NET DllExport package, and this does not require internet connection for any build. This means that manager is already configured for already received package inside that folder through `DllExport.bat` wrapper in upper level of this archive.
+* Inside, `packages.offline` directory contains an offline version of the .NET DllExport package, and this does not require internet connection for any build. This means that manager is configured for already received package through `DllExport.bat` wrapper in upper level of this archive.
 * Use the same commands to this wrapper as for the classic version, for example: `DllExport -action Configure`. But also note, some commands that are related to online version cannot be applied to offline package.
 
 
@@ -84,10 +88,10 @@ The common format:
 
 Samples:
 
-* DllExport -proxy `10.0.2.15` ...
-* DllExport -proxy `10.0.2.15:7428` ...
-* DllExport -proxy `guest@10.0.2.15:7428` ...
-* DllExport -proxy `guest:1234@10.0.2.15:7428` ...
+* -proxy `10.0.2.15` ...
+* -proxy `10.0.2.15:7428` ...
+* -proxy `guest@10.0.2.15:7428` ...
+* -proxy `guest:1234@10.0.2.15:7428` ...
 
 
 ## Basic Commands
@@ -99,6 +103,8 @@ Samples:
 ```
 DllExport -action Configure [{server/version/pkg-link}]
 ```
+
+*Or just click [DllExport_Configure.bat](https://github.com/3F/DllExport/wiki/DllExport-Manager#dllexport_configurebat) if you can't above.*
 
 * Detailed screencast: https://www.youtube.com/watch?v=sBWt-KdQtoc
 
@@ -224,16 +230,17 @@ It will use `{path_to.nupkg}` just for configuring. Then it will update settings
 
 ## Console
 
-Copy of **v1.6.1.51910 [ e6c3d30 ]**
+Copy of **v1.6.2.1044 [ 9fa5bbb ]**
 
 ```
-DllExport - v1.6.1.51910 [ e6c3d30 ]
+DllExport - v1.6.2.1044 [ 9fa5bbb ]
 Copyright (c) 2009-2015  Robert Giesecke
-Copyright (c) 2016-2018  Denis Kuzmin [ entry.reg@gmail.com :: github.com/3F ]
+Copyright (c) 2016-2018  Denis Kuzmin [ entry.reg@gmail.com ] :: github.com/3F
 
 Distributed under the MIT license
 https://github.com/3F/DllExport
-Wizard - based on hMSBuild logic and includes GetNuTool core - https://github.com/3F
+
+Based on hMSBuild and includes GetNuTool core: https://github.com/3F
 
 
 Usage: DllExport [args to DllExport] [args to GetNuTool core]
@@ -241,23 +248,24 @@ Usage: DllExport [args to DllExport] [args to GetNuTool core]
 
 Arguments:
 ----------
- -action {type}        - Specified action for Wizard. Where {type}:
-                          * Configure - To configure DllExport for specific projects.
-                          * Update    - To update pkg reference for already configured projects.
-                          * Restore   - To restore configured DllExport.
-                          * Export    - To export configured projects data.
-                          * Recover   - To re-configure projects via predefined/exported data.
-                          * Unset     - To unset all data from specified projects.
-                          * Upgrade   - Aggregates an Update action with additions for upgrading.
+ -action {type} - Specified action for Wizard. Where {type}:
+      * Configure - To configure DllExport for specific projects.
+      * Update    - To update pkg reference for already configured projects.
+      * Restore   - To restore configured DllExport.
+      * Export    - To export configured projects data.
+      * Recover   - To re-configure projects via predefined/exported data.
+      * Unset     - To unset all data from specified projects.
+      * Upgrade   - Aggregates an Update action with additions for upgrading.
 
- -sln-dir {path}       - Path to directory with .sln files to be processed.
- -sln-file {path}      - Optional predefined .sln file to process via the restore operations etc.
- -metalib {path}       - Relative path from PkgPath to DllExport meta library.
- -dxp-target {path}    - Relative path to entrypoint wrapper of the main core.
- -dxp-version {num}    - Specific version of DllExport. Where {num}:
-                          * Versions: 1.6.0 ...
-                          * Keywords:
-                            `actual` to use unspecified local version or to get latest available;
+ -sln-dir {path}    - Path to directory with .sln files to be processed.
+ -sln-file {path}   - Optional predefined .sln file to be processed.
+ -metalib {path}    - Relative path from PkgPath to DllExport meta library.
+ -dxp-target {path} - Relative path to entrypoint wrapper of the main core.
+ -dxp-version {num} - Specific version of DllExport. Where {num}:
+      * Versions: 1.6.0 ...
+      * Keywords:
+        `actual` - Unspecified local/latest remote version;
+                   ( Only if you know what you are doing )
 
  -msb {path}           - Full path to specific msbuild.
  -packages {path}      - A common directory for packages.
@@ -273,8 +281,12 @@ Arguments:
  -debug                - To show additional information.
  -version              - Displays version for which (together with) it was compiled.
  -build-info           - Displays actual build information from selected DllExport.
- -help                 - Displays this help. Aliases: -help -h -?
+ -help                 - Displays this help. Aliases: -help -h
 
+------
+Flags:
+------
+ __p_call - To use the call-type logic when invoking DllExport.bat
 
 --------
 Samples:
@@ -282,13 +294,15 @@ Samples:
  DllExport -action Configure
  DllExport -action Restore -sln-file "Conari.sln"
  DllExport -proxy guest:1234@10.0.2.15:7428 -action Configure
+ DllExport -action Configure -force -pkg-link http://host/v1.6.1.nupkg
 
  DllExport -build-info
- DllExport -restore -sln-dir -sln-dir ..\ -debug
+ DllExport -debug -restore -sln-dir ..\
+ DllExport -mgr-up -dxp-version 1.6.1
+ DllExport -action Upgrade -dxp-version 1.6.1
 
  DllExport -GetNuTool -unpack
  DllExport -GetNuTool /p:ngpackages="Conari;regXwild"
  DllExport -pe-exp-list bin\Debug\regXwild.dll
-
 ```
 

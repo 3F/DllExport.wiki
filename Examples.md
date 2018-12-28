@@ -11,3 +11,5 @@ Together with the [Conari](https://github.com/3F/Conari) project, we have a few 
 ### Complete Examples
 
 * https://github.com/3F/Examples - Through complete examples, provides more related support of various using of some solutions and public projects, or more.
+    * 🗎 [Basic communication with managed .NET libraries from unmanaged native C++](https://github.com/3F/Examples/tree/master/DllExport/BasicExport)
+    [`ghdir`](https://github.com/3F/sandbox/tree/master/shell/ghdir)`https://github.com/3F/Examples/tree/master/DllExport/BasicExport`

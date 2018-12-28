@@ -3,22 +3,34 @@
 
 [`DllExport`](https://3F.github.io/DllExport/releases/latest/manager/)` -action Configure`
 
-Since v1.6 provides [new manager](DllExport-Manager), you can configure your projects in a few seconds by the following steps below. For example:
+Since v1.6 provides [new manager](DllExport-Manager), you can configure your projects in a few seconds by the following steps below. 
 
-1. Get [DllExport.bat](https://3F.github.io/DllExport/releases/latest/manager/) into solution folder.
-2. Use command [`-action Configure`](https://github.com/3F/DllExport/wiki/DllExport-Manager#configuring-projects). *[ **[How to (Screencast) 📹](https://www.youtube.com/watch?v=sBWt-KdQtoc)** ]*
-    * Or just click [DllExport_Configure.bat](https://github.com/3F/DllExport/wiki/DllExport-Manager#dllexport_configurebat) if you can't above.
+*[ **[Quick start (Screencast) 📹](https://www.youtube.com/watch?v=sBWt-KdQtoc)** ]*
+
+First configuring looks like:
+
+1. [**Get latest Manager**](https://3F.github.io/DllExport/releases/latest/manager/) into solution folder.
+2. Use command [`-action Configure`](https://github.com/3F/DllExport/wiki/DllExport-Manager#configuring-projects).
+    
 3. Select some available projects for install operation, then configure this as you need.
 4. (optional) Define storage for your settings to get [more automation](https://github.com/3F/DllExport/wiki/DllExport-Manager#automation).
-4. Click [Apply].
+5. Click [Apply].
 
-Now you're ready to provide exported-functions for unmanaged environments from your managed .NET projects.
+Now you're ready to [export](#to-start-export).
+
+### Upgrading DllExport
+
+To update package, all references, and your old [manager](DllExport-Manager):
+
+```
+DllExport -action Upgrade {version}
+```
 
 ## To start export
 
 * 🗎 [Basic examples for C++ and C#](Examples-Part-1).
 
-For creating your first function: Just define `DllExport` attribute for your favorite **static** methods.
+To create first exported function, just define `DllExport` attribute for your favorite **static** methods.
 
 For example:
 
@@ -71,6 +83,8 @@ You can also define specific calling convention and custom name:
 <DllExport("MyFunc")>
 ```
 
+See also [**complete** examples](https://github.com/3F/DllExport/wiki/Examples#complete-examples), like 🗎 [Basic communication with managed .NET libraries from unmanaged native C++](https://github.com/3F/Examples/tree/master/DllExport/BasicExport)
+
 ## Namespaces
 
 You can configure our tool for any related namespaces in your projects for some additional purpose or just for your convenience in your work.
@@ -116,4 +130,4 @@ Our tool still does not provide support of the .net core. Thus, for today, pleas
 
 ## Examples
 
-* Our examples are waiting for you, here: [ [Examples](Examples) ]
+* Our examples are waiting you, here: [ [Examples](Examples) ]
