@@ -5,16 +5,14 @@
 
 Since v1.6 provides [new manager](DllExport-Manager), you can configure your projects in a few seconds by the following steps below. 
 
-*[ **[Quick start (Screencast) 📹](https://www.youtube.com/watch?v=sBWt-KdQtoc)** ]*
+*[ **[Overview in a few steps (Screencast) 📹](https://www.youtube.com/watch?v=sBWt-KdQtoc)** ]*
 
 First configuring looks like:
 
-1. [**Get latest Manager**](https://3F.github.io/DllExport/releases/latest/manager/) into solution folder.
-2. Use command [`-action Configure`](https://github.com/3F/DllExport/wiki/DllExport-Manager#configuring-projects).
-    
-3. Select some available projects for install operation, then configure this as you need.
-4. (optional) Define storage for your settings to get [more automation](https://github.com/3F/DllExport/wiki/DllExport-Manager#automation).
-5. Click [Apply].
+1. [**Get this**](https://3F.github.io/DllExport/releases/latest/manager/) into solution folder. Then, just [Click it] *(or [command this](https://github.com/3F/DllExport/wiki/DllExport-Manager#configuring-projects))*
+2. Select preferred projects to install and configure as you need.
+3. (optional) Define storage for your settings to get [more automation](https://github.com/3F/DllExport/wiki/DllExport-Manager#automation).
+4. Click [Apply].
 
 Now you're ready to [export](#to-start-export).
 
@@ -120,7 +118,7 @@ It was developed for work with any data from unmanaged memory (including native 
 
 It also contains different wrappers for types like unmanaged structures, unmanaged strings, and so on. See related screencasts.
 
-But yes, the main features is an dynamic way of doing something with any pe-modules (exe, dll) when CLR is host side.
+This is an dynamic way of doing something with any pe-modules (exe, dll) when CLR is host side.
 
 * https://github.com/3F/Conari
 

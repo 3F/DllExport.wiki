@@ -56,23 +56,16 @@ Possible format:
 
 ## Offline versions
 
-We also provide configured offline version that's already ready for you projects without internet connection at all.
+We're providing also configured an offline version that's already ready for you projects without internet connection at all.
 
-* Just unpack the contents of the archive into solution folder, and use the same commands as for basic manager.
+* Just unpack the contents of the archive into solution folder, and use the same commands as to the basic manager.
 
 Please note:
 
 * Offline version distributed as `.zip` archive with common compression by `Deflate` algorithm. Prefix/Postfix will contain the 'offline' word.
-* Inside, `packages.offline` directory contains an offline version of the .NET DllExport package, and this does not require internet connection for any build. This means that manager is configured for already received package through `DllExport.bat` wrapper in upper level of this archive.
-* Use the same commands to this wrapper as for the classic version, for example: `DllExport -action Configure`. But also note, some commands that are related to online version cannot be applied to offline package.
-
-
-## DllExport_Configure.bat
-
-Just contains the `-action Configure` command for your convenience. Feel free to remove it if you don't need this file.
-
-Or get this from our releases if, on the contrary, you need it: https://github.com/3F/DllExport/releases/latest
-
+* Manager is configured for already received package inside this folder through DllExport.bat **wrapper** in upper level. 
+* Use the same commands to this wrapper as to the classic version, for example: `DllExport -action Export`. 
+* Some commands that are related to online version cannot be applied to offline package.
 
 ## Proxy
 
@@ -94,7 +87,15 @@ Samples:
 * -proxy `guest:1234@10.0.2.15:7428` ...
 
 
+## DllExport_Configure.bat
+
+*DllExport_Configure.bat file is **(Obsolete)** and will not be distributed officially after 1.6.2*
+
+It was simple `-action Configure` command for your convenience [[?](https://github.com/3F/DllExport/issues/96)]. Feel free to remove it if you still have this.
+
 ## Basic Commands
+
+`-action Configure` is the default action for 1.6.3+ [[?](https://github.com/3F/DllExport/issues/96)].
 
 ### Configuring projects
 
@@ -104,9 +105,7 @@ Samples:
 DllExport -action Configure [{server/version/pkg-link}]
 ```
 
-*Or just click [DllExport_Configure.bat](https://github.com/3F/DllExport/wiki/DllExport-Manager#dllexport_configurebat) if you can't above.*
-
-* Detailed screencast: https://www.youtube.com/watch?v=sBWt-KdQtoc
+More details and options (screencast): https://www.youtube.com/watch?v=sBWt-KdQtoc
 
 ### Updating
 
@@ -230,12 +229,12 @@ It will use `{path_to.nupkg}` just for configuring. Then it will update settings
 
 ## Console
 
-Copy of **v1.6.2.1044 [ 9fa5bbb ]**
+Copy of **v1.6.3.29130 [ f61ffe9 ]**
 
 ```
-DllExport - v1.6.2.1044 [ 9fa5bbb ]
+DllExport - v1.6.3.29130 [ f61ffe9 ]
 Copyright (c) 2009-2015  Robert Giesecke
-Copyright (c) 2016-2018  Denis Kuzmin [ entry.reg@gmail.com ] :: github.com/3F
+Copyright (c) 2016-2019  Denis Kuzmin [ entry.reg@gmail.com ] GitHub/3F
 
 Distributed under the MIT license
 https://github.com/3F/DllExport
