@@ -122,9 +122,9 @@ This is an dynamic way of doing something with any pe-modules (exe, dll) when CL
 
 * https://github.com/3F/Conari
 
-## About project types
+## .NET Core based projects
 
-Our tool still does not provide support of the .net core. Thus, for today, please check that you're trying to use exactly .netfx projects if you have some problems.
+Our **.NET DllExport** is almost ready for .NET Core. You can test it starting from **1.7** *beta* releases: [https://twitter.com/GitHub3F/status/1191459430883311616](https://twitter.com/GitHub3F/status/1191459430883311616)
 
 ## Examples
 
