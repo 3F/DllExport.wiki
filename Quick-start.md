@@ -1,28 +1,22 @@
 
 ## Configuring the projects
 
-[`DllExport`](https://3F.github.io/DllExport/releases/latest/manager/)` -action Configure`
+Starting with v1.6 you can configure your projects in a few seconds by the following steps below through [new manager](DllExport-Manager). 
 
-Since v1.6 provides [new manager](DllExport-Manager), you can configure your projects in a few seconds by the following steps below. 
+Detailed first configuring looks like:
 
-*[ **[Overview in a few steps (Screencast) 📹](https://www.youtube.com/watch?v=sBWt-KdQtoc)** ]*
-
-First configuring looks like:
-
-1. [**Get this**](https://3F.github.io/DllExport/releases/latest/manager/) into solution folder. Then, just [Click it] *(or [command this](https://github.com/3F/DllExport/wiki/DllExport-Manager#configuring-projects))*
+1. [**Get this**](https://3F.github.io/DllExport/releases/latest/manager/) (~19 Kbytes) into solution folder. Then, just [Click it] *(or [command this](https://github.com/3F/DllExport/wiki/DllExport-Manager#configuring-projects))*
 2. Select preferred projects to install and configure as you need.
 3. (optional) Define storage for your settings to get [more automation](https://github.com/3F/DllExport/wiki/DllExport-Manager#automation).
 4. Click [Apply].
 
-Now you're ready to [export](#to-start-export).
+**Now you're ready** to [export](#to-start-export).
 
-### Upgrading DllExport
+Still not sure? See **[Various cases in a few steps (Screencast) 📹](https://www.youtube.com/watch?v=sBWt-KdQtoc)**
 
-To update package, all references, and your old [manager](DllExport-Manager):
+[![](https://raw.githubusercontent.com/3F/DllExport/master/Resources/img/DllExport_Wizard_overview_screen.jpg)](https://www.youtube.com/watch?v=sBWt-KdQtoc)
 
-```
-DllExport -action Upgrade {version}
-```
+To Upgrade Version, use [this command](DllExport-Manager#Updating). Or starting with 1.7-RC you can also use GUI updater. [[?]](https://github.com/3F/DllExport/issues/109#issuecomment-578429645)
 
 ## To start export
 

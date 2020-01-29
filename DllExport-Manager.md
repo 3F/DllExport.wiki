@@ -123,6 +123,9 @@ Note: `-action Update {..keys..}` will also add this keys when restoring for bui
 DllExport -action Upgrade [{server/version/pkg-link}]
 ```
 
+For example: [`DllExport`](https://3f.github.io/DllExport/releases/latest/manager/)` -action Upgrade -dxp-version 1.7.0` 
+
+
 ### Restoring remote package
 
 * To manually restore package (**It should be automatically** restored by any Build operation for your configured projects. But if you need, use this):
@@ -195,19 +198,19 @@ DllExport -action Unset
 * To update package for already configured projects:
 
 ```
-DllExport -action Update -dxp-version 1.6.1 
+DllExport -action Update -dxp-version 1.6.6 
 ```
 
 * Force upgrading together with manager (**recommended**):
 
 ```
-DllExport -action Upgrade -dxp-version 1.6.1
+DllExport -action Upgrade -dxp-version 1.6.6
 ```
 
 * To update only manager:
 
 ```
-DllExport -mgr-up -dxp-version 1.6.1
+DllExport -mgr-up -dxp-version 1.6.6
 ```
 
 ### To configure via custom package for -pkg-link
@@ -229,14 +232,14 @@ It will use `{path_to.nupkg}` just for configuring. Then it will update settings
 
 ## Console
 
-Copy of **v1.6.3.29130 [ f61ffe9 ]**
+Copy of **v1.6.6.39437 [ 097fcbd ]**
 
 ```
-DllExport - v1.6.3.29130 [ f61ffe9 ]
+.NET DllExport v1.6.6.39437 [ 097fcbd ]
 Copyright (c) 2009-2015  Robert Giesecke
-Copyright (c) 2016-2019  Denis Kuzmin [ entry.reg@gmail.com ] GitHub/3F
+Copyright (c) 2016-2020  Denis Kuzmin [ x-3F@outlook.com ] GitHub/3F
 
-Distributed under the MIT license
+Licensed under the MIT license
 https://github.com/3F/DllExport
 
 Based on hMSBuild and includes GetNuTool core: https://github.com/3F
