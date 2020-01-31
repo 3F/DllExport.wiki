@@ -11,6 +11,7 @@ Welcome to the .NET DllExport wiki!
   * 🗎 [Configuring the projects](Quick-start#configuring-the-projects)
   * 🗎 [First function](Quick-start#to-start-export)
   * 🗎 [About types](Quick-start#about-data-types)
+  * 🗎 [.NET Core](Quick-start#net-core-based-projects)
 * 🗎 [Export](Export)
 * 🗎 **[Examples](Examples)**
   * 🗎 [C++ ❤ C#. Part-1](Examples-Part-1) ([[+]📹](https://www.youtube.com/watch?v=9Hyg3_WE9Ks))

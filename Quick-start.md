@@ -87,7 +87,7 @@ The most standardized namespace is `System.Runtime.InteropServices`. However, we
 
 ## About data types
 
-Since this operates under PInvoke, you should try to use only primitive/scalar types. It will be used anyway through internal marshaling, however, non-scalar types can require additional handling like for managed strings.
+Since this operates under P/Invoke, you need only primitive/scalar types. It will be used anyway through internal marshaling, however, non-scalar types can require additional handling like for managed strings.
 
 About **default marshaling** behavior you can read here:
 * https://docs.microsoft.com/en-us/dotnet/framework/interop/default-marshaling-behavior
@@ -104,9 +104,13 @@ Here, you can also find how to use any structures and strings: https://www.youtu
 * **[Examples Part-2](Examples-Part-2)**
 * [Conari](https://github.com/3F/Conari)
 
-## When Conari can help you
+## .NET Core based projects
 
-> ... Conari, to me, looks like a dynamic way of doing calling c++ libraries
+Our **.NET DllExport** is ready for .NET Core projects starting with [**v1.7 release**](https://github.com/3F/DllExport/releases/tag/v1.7)
+
+* [https://twitter.com/GitHub3F/status/1223291920040058886](https://twitter.com/GitHub3F/status/1223291920040058886)
+
+## When Conari can help you
 
 It was developed for work with any data from unmanaged memory (including native or binary data from the heap) so it can help together with DllExport i.e. even if you have unmanaged host side that will communicate with CLR. *You can even access to complex types like structures without their declaration at all.*
 
@@ -114,11 +118,7 @@ It also contains different wrappers for types like unmanaged structures, unmanag
 
 This is an dynamic way of doing something with any pe-modules (exe, dll) when CLR is host side.
 
-* https://github.com/3F/Conari
-
-## .NET Core based projects
-
-Our **.NET DllExport** is almost ready for .NET Core. You can test it starting from **1.7** *beta* releases: [https://twitter.com/GitHub3F/status/1191459430883311616](https://twitter.com/GitHub3F/status/1191459430883311616)
+* [https://github.com/3F/Conari](https://github.com/3F/Conari)
 
 ## Examples
 

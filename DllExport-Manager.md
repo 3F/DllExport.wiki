@@ -1,23 +1,19 @@
 
 # [`DllExport`](https://3F.github.io/DllExport/releases/latest/manager/)` -h`
 
-We finally changed distribution of our packages starting with [v1.6 release](https://github.com/3F/DllExport/releases/tag/v1.6).
+We finally changed distribution of our packages starting with 1.6 release.
 
 Now you can easily use our tool via lightweight embeddable manager for all your amazing things.
 
-## Nightly builds
+### CI builds
 
-Please note, the manager from any nightly builds will point to **stable public** package. Therefore, you need to select custom package via `-server` or `-pkg-link` to test specific build. You can find about this in current documentation. To be sure: `-build-info` should point to related sha1 number.
+Please note, the manager from any CI builds (not beta) will point to **stable public** package that was based on. Thus, you need to specify custom package via `-server` or `-pkg-link`. Or please use offline packages. To be sure: `-build-info` will point to related sha1 commit.
 
-## Q/A list
-
-* **[DllExport Manager. Q/A](DllExport-Manager-Q-A)** - *Why we did it / Is this cross-platform solution / Does this provide ...*
-
-## URIs. Remote and local servers
+### URIs. Remote and local servers
 
 Our manager provides two important keys to control the sources for packages: `-server` and `-pkg-link`.
 
-For both commands, you should specify either hostname or IPv4 or IPv6 (via square brackets, like  `http://[::1]`) for specified protocol:
+For both commands, you must specify either hostname or IPv4 or IPv6 (via square brackets, like  `http://[::1]`) for specified protocol:
 
 Over http:
 
@@ -54,18 +50,16 @@ Possible format:
 * absolute: `D:/path/`, `D:\path\`, `D:\\path\\`, ...
 * relative: `../path/`, `..\..\path\`,  ...
 
-## Offline versions
+### Offline versions
 
 We're providing also configured an offline version that's already ready for you projects without internet connection at all.
 
-* Just unpack the contents of the archive into solution folder, and use the same commands as to the basic manager.
+Just unpack the contents of the archive into solution folder. Then follow the same steps as for the regular version.
 
 Please note:
 
-* Offline version distributed as `.zip` archive with common compression by `Deflate` algorithm. Prefix/Postfix will contain the 'offline' word.
-* Manager is configured for already received package inside this folder through DllExport.bat **wrapper** in upper level. 
-* Use the same commands to this wrapper as to the classic version, for example: `DllExport -action Export`. 
 * Some commands that are related to online version cannot be applied to offline package.
+* Offline version distributed as `.zip` archive with common compression by `Deflate` algorithm. The name will contain the 'offline' word.
 
 ## Proxy
 
@@ -143,7 +137,7 @@ Please note: For actual receiving, you should remove old used package (e.g. ~ `r
 * **v1.6.1+** Also provides `-force` key to remove it automatically, for example:
 
 ```
-DllExport -mgr-up -force -dxp-version 1.6.1
+DllExport -mgr-up -force -dxp-version 1.6.6
 ```
 
 ### Automation
@@ -219,33 +213,22 @@ DllExport -mgr-up -dxp-version 1.6.6
 DllExport -action Configure -pkg-link {url_to_nupkg}
 ```
 
-### To use custom package before executing the official
-
-It was solution from here: https://github.com/3F/DllExport/issues/65#issuecomment-355662420
-
-`(set dst=fix%random%%random%) & (DllExport -pkg-link {path_to.nupkg} -action Configure -packages %dst%) & (rmdir /S/Q %dst%) & (DllExport -action Update)`
-
-It will use `{path_to.nupkg}` just for configuring. Then it will update settings to use selected package again (latest official).
-
-...
-
-
 ## Console
 
-Copy of **v1.6.6.39437 [ 097fcbd ]**
+Copy of **v1.7.0.60761+0a002a7**
 
 ```
-.NET DllExport v1.6.6.39437 [ 097fcbd ]
+.NET DllExport v1.7.0.60761+0a002a7
 Copyright (c) 2009-2015  Robert Giesecke
 Copyright (c) 2016-2020  Denis Kuzmin [ x-3F@outlook.com ] GitHub/3F
 
 Licensed under the MIT license
 https://github.com/3F/DllExport
 
-Based on hMSBuild and includes GetNuTool core: https://github.com/3F
+Based on hMSBuild, MvsSln, +GetNuTool: https://github.com/3F
 
 
-Usage: DllExport [args to DllExport] [args to GetNuTool core]
+Usage: DllExport [args to DllExport] [args to GetNuTool]
 ------
 
 Arguments:
@@ -261,10 +244,11 @@ Arguments:
 
  -sln-dir {path}    - Path to directory with .sln files to be processed.
  -sln-file {path}   - Optional predefined .sln file to be processed.
- -metalib {path}    - Relative path from PkgPath to DllExport meta library.
+ -metalib {path}    - Relative path to meta library.
+ -metacor {path}    - Relative path to meta core library.
  -dxp-target {path} - Relative path to entrypoint wrapper of the main core.
  -dxp-version {num} - Specific version of DllExport. Where {num}:
-      * Versions: 1.6.0 ...
+      * Versions: 1.6.6 ...
       * Keywords:
         `actual` - Unspecified local/latest remote version;
                    ( Only if you know what you are doing )
@@ -296,12 +280,12 @@ Samples:
  DllExport -action Configure
  DllExport -action Restore -sln-file "Conari.sln"
  DllExport -proxy guest:1234@10.0.2.15:7428 -action Configure
- DllExport -action Configure -force -pkg-link http://host/v1.6.1.nupkg
+ DllExport -action Configure -force -pkg-link http://host/v1.6.6.nupkg
 
  DllExport -build-info
  DllExport -debug -restore -sln-dir ..\
- DllExport -mgr-up -dxp-version 1.6.1
- DllExport -action Upgrade -dxp-version 1.6.1
+ DllExport -mgr-up -dxp-version 1.6.6
+ DllExport -action Upgrade -dxp-version 1.6.6
 
  DllExport -GetNuTool -unpack
  DllExport -GetNuTool /p:ngpackages="Conari;regXwild"
