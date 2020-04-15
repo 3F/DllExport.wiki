@@ -105,10 +105,8 @@ Here, you can also find how to use any structures and strings: https://www.youtu
 * [Conari](https://github.com/3F/Conari)
 
 ## .NET Core based projects
-
-Our **.NET DllExport** is ready for .NET Core projects starting with [**v1.7 release**](https://github.com/3F/DllExport/releases/tag/v1.7)
-
-* [https://twitter.com/GitHub3F/status/1223291920040058886](https://twitter.com/GitHub3F/status/1223291920040058886)
+ 
+Our **.NET DllExport** is [ready](.Net-Core) for 🗎 [.Net Core](.Net-Core) projects starting with 1.7. [[?]](.Net-Core)
 
 ## When Conari can help you
 
