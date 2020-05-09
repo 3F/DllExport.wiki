@@ -1,26 +1,28 @@
 
 ## Configuring the projects
 
-Starting with v1.6 you can configure your projects in a few seconds by the following steps below through [new manager](DllExport-Manager). 
+Starting with v1.6 you can configure projects in a few seconds by the following steps below through [new manager](DllExport-Manager). 
 
-Detailed first configuring looks like:
+*Detailed* first configuring looks like:
 
-1. [**Get this**](https://3F.github.io/DllExport/releases/latest/manager/) (~19 Kbytes) into solution folder. Then, just [Click it] *(or [command this](https://github.com/3F/DllExport/wiki/DllExport-Manager#configuring-projects))*
-2. Select preferred projects to install and configure as you need.
-3. (optional) Define storage for your settings to get [more automation](https://github.com/3F/DllExport/wiki/DllExport-Manager#automation).
+1. [**Get this**](https://3F.github.io/DllExport/releases/latest/manager/) (~20 Kbytes) into solution folder. Then, just [Click it] *(or [command this](https://github.com/3F/DllExport/wiki/DllExport-Manager#configuring-projects))*
+2. Select preferred projects to install and configure what you need.
+3. (optional) Define external storage to get [more automation](https://github.com/3F/DllExport/wiki/DllExport-Manager#automation).
 4. Click [Apply].
 
 **Now you're ready** to [export](#to-start-export).
 
 Still not sure? See **[Various cases in a few steps (Screencast) 📹](https://www.youtube.com/watch?v=sBWt-KdQtoc)**
 
-[![](https://raw.githubusercontent.com/3F/DllExport/master/Resources/img/DllExport_Wizard_overview_screen.jpg)](https://www.youtube.com/watch?v=sBWt-KdQtoc)
-
 To Upgrade Version, use [this command](DllExport-Manager#Updating). Or starting with 1.7-RC you can also use GUI updater. [[?]](https://github.com/3F/DllExport/issues/109#issuecomment-578429645)
+
+## .NET Core
+
+Our **.NET DllExport** is [ready](.Net-Core) for 🗎 [.Net Core](.Net-Core) projects starting with 1.7. [[?]](.Net-Core)
 
 ## To start export
 
-* 🗎 [Basic examples for C++ and C#](Examples-Part-1).
+🗎 [Basic examples for C++ and C#](Examples-Part-1).
 
 To create first exported function, just define `DllExport` attribute for your favorite **static** methods.
 
@@ -103,10 +105,6 @@ Here, you can also find how to use any structures and strings: https://www.youtu
 * [Examples Part-1](Examples-Part-1)
 * **[Examples Part-2](Examples-Part-2)**
 * [Conari](https://github.com/3F/Conari)
-
-## .NET Core based projects
- 
-Our **.NET DllExport** is [ready](.Net-Core) for 🗎 [.Net Core](.Net-Core) projects starting with 1.7. [[?]](.Net-Core)
 
 ## When Conari can help you
 

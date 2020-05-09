@@ -4,9 +4,13 @@
 * 🗎 [Quick start](Quick-start) ([+📹](https://www.youtube.com/watch?v=sBWt-KdQtoc))
   * 🗎 [Configuring](Quick-start#configuring-the-projects)
   * 🗎 [First function](Quick-start#to-start-export)
-  * 🗎 [About types](Quick-start#about-data-types)
+  * 🗎 [Data types](Quick-start#about-data-types)
 * 🗎 **[.Net Core](.Net-Core)**
 * 🗎 [Export](Export)
+* 🗎 [Pre-processing](PreProc)
+  * 🗎 [Conari support](PreProc#conari-support)
+  * 🗎 [ILMerge support](PreProc#ilmerge-support)
+* 🗎 [Post-processing](PostProc)
 * 🗎 **[Examples](Examples)**
   * 🗎 [C++ ❤ C#](Examples-Part-1) ([+📹](https://www.youtube.com/watch?v=9Hyg3_WE9Ks))
   * 🗎 [String & struct](Examples-Part-2) ([+📹](https://www.youtube.com/watch?v=QXMj9-8XJnY))
