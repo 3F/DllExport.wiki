@@ -38,6 +38,7 @@ C++
 typedef int(__cdecl *_add)(int a, int b);
 typedef bool(__cdecl *saySomething)();
 
+HMODULE lib = LoadLibrary("csharp.dll");
 auto pAdd = (_add)GetProcAddress(lib, "_add");
 int c = pAdd(5, 7);
 
