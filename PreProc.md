@@ -51,3 +51,15 @@ Example: https://github.com/3F/DllExport/issues/40#issuecomment-593147220
   </ItemGroup>  
 ...
 ```
+
+### Alternative to AssemblyResolve
+
+As you should already know, an **AssemblyResolve** is one of the possible solutions for the problems with types when you observe `FileNotFoundException` and related, for example: 
+
+* https://github.com/3F/DllExport/issues/154
+* https://github.com/3F/DllExport/issues/156
+* https://github.com/3F/Conari/issues/11
+
+Pre-processing with *ILMerge* is another way to achieve the same result without additional programming at all.
+
+Same for [Conari](#conari-support)

@@ -215,20 +215,19 @@ DllExport -action Configure -pkg-link {url_to_nupkg}
 
 ## Console
 
-Copy of **v1.7.0.60761+0a002a7**
+Copy of **v1.7.3.58831+9a4bc51**
 
 ```
-.NET DllExport v1.7.0.60761+0a002a7
+.NET DllExport v1.7.3.58831+9a4bc51
 Copyright (c) 2009-2015  Robert Giesecke
 Copyright (c) 2016-2020  Denis Kuzmin [ x-3F@outlook.com ] GitHub/3F
 
-Licensed under the MIT license
+MIT License
 https://github.com/3F/DllExport
-
 Based on hMSBuild, MvsSln, +GetNuTool: https://github.com/3F
 
 
-Usage: DllExport [args to DllExport] [args to GetNuTool]
+Usage: DllExport [args to DllExport] [args to GetNuTool] [args to hMSBuild]
 ------
 
 Arguments:
@@ -254,6 +253,7 @@ Arguments:
                    ( Only if you know what you are doing )
 
  -msb {path}           - Full path to specific msbuild.
+ -hMSBuild {args}      - Access to hMSBuild tool (packed) https://github.com/3F/hMSBuild
  -packages {path}      - A common directory for packages.
  -server {url}         - Url for searching remote packages.
  -proxy {cfg}          - To use proxy. The format: [usr[:pwd]@]host[:port]
@@ -263,31 +263,25 @@ Arguments:
  -wz-target {path}     - Relative path to entrypoint wrapper of the main wizard.
  -pe-exp-list {module} - To list all available exports from PE32/PE32+ module.
  -eng                  - Try to use english language for all build messages.
- -GetNuTool {args}     - Access to GetNuTool core. https://github.com/3F/GetNuTool
+ -GetNuTool {args}     - Access to GetNuTool (integrated) https://github.com/3F/GetNuTool
  -debug                - To show additional information.
  -version              - Displays version for which (together with) it was compiled.
  -build-info           - Displays actual build information from selected DllExport.
  -help                 - Displays this help. Aliases: -help -h
 
-------
 Flags:
 ------
  __p_call - To use the call-type logic when invoking DllExport.bat
 
---------
 Samples:
 --------
- DllExport -action Configure
+ DllExport -action Configure -force -pkg-link http://host/v1.6.6.nupkg
  DllExport -action Restore -sln-file "Conari.sln"
  DllExport -proxy guest:1234@10.0.2.15:7428 -action Configure
- DllExport -action Configure -force -pkg-link http://host/v1.6.6.nupkg
 
- DllExport -build-info
- DllExport -debug -restore -sln-dir ..\
  DllExport -mgr-up -dxp-version 1.6.6
  DllExport -action Upgrade -dxp-version 1.6.6
 
- DllExport -GetNuTool -unpack
  DllExport -GetNuTool /p:ngpackages="Conari;regXwild"
  DllExport -pe-exp-list bin\Debug\regXwild.dll
 ```

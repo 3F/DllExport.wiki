@@ -10,6 +10,7 @@
 * 🗎 [Pre-processing](PreProc)
   * 🗎 [Conari support](PreProc#conari-support)
   * 🗎 [ILMerge support](PreProc#ilmerge-support)
+  * 🗎 [x][AssemblyResolve](PreProc#alternative-to-assemblyresolve)
 * 🗎 [Post-processing](PostProc)
 * 🗎 **[Examples](Examples)**
   * 🗎 [C++ ❤ C#](Examples-Part-1) ([+📹](https://www.youtube.com/watch?v=9Hyg3_WE9Ks))
@@ -23,4 +24,4 @@
 
 `📂`
 
-* 📢 [Q/A](https://github.com/3F/DllExport/issues?utf8=%E2%9C%93&q=is%3Aissue+label%3Aquestion+-label%3Aduplicate)
+* 📢 [Q/A](https://github.com/3F/DllExport/issues?q=is%3Aissue+label%3Aquestion)
