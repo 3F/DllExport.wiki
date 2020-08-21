@@ -1,7 +1,7 @@
 
 ## Configuring the projects
 
-Starting with v1.6 you can configure projects in a few seconds by the following steps below through [new manager](DllExport-Manager). 
+Starting with v1.6 you can configure projects in a few seconds by the following steps below through [our manager](DllExport-Manager). 
 
 *Detailed* first configuring looks like:
 
@@ -22,35 +22,52 @@ Our **.NET DllExport** is [ready](.Net-Core) for 🗎 [.Net Core](.Net-Core) pro
 
 ## To start export
 
-🗎 [Basic examples for C++ and C#](Examples-Part-1).
+* 🗎 [Basic examples for C++ and C#](Examples-Part-1)
+* 🗎 [Complex types and Strings ](Examples-Part-2)
 
-To create first exported function, just define `DllExport` attribute for your favorite **static** methods.
+To export something just define `DllExport` attribute for your favorite **static** methods. You can also define specific calling convention and custom name.
 
-For example:
+⚠ // __cdecl is the default calling convention for our .NET DllExport
+
+🧪 Play with [**demo project**](https://github.com/3F/Examples/tree/master/DllExport/BasicExport) (host: unmanaged C++)
 
 ### C#
 
 ```csharp
 [DllExport]
-public static void hello() { }
+public static void hello() { /* ... */ }
 ```
 
 ```csharp
 [DllExport]
-public static int hello(IntPtr ptr)
-{
-    return 0;
-}
+public static int apply(IntPtr ptr) => 0;
 ```
-
-You can also define specific calling convention and custom name:
 
 ```csharp
 [DllExport("Init", CallingConvention.Cdecl)]
-// __cdecl is the default calling convention for our library as and for C and C++ programs
 [DllExport(CallingConvention.StdCall)]
 [DllExport("MyFunc")]
 ```
+
+### F#
+
+```fsharp
+[<DllExport>]
+static member hello() = printfn ".NET DllExport"
+```
+
+```fsharp
+[<DllExport>]
+static member apply(ptr: nativeint): int = 0
+```
+
+```fsharp
+[<DllExport("Init", CallingConvention.Cdecl)>]
+[<DllExport(CallingConvention.StdCall)>]
+[<DllExport("MyFunc")>]
+```
+
+*[Merge](https://github.com/3F/DllExport/wiki/PreProc#alternative-to-assemblyresolve) or provide [FSharp.Core module](https://www.nuget.org/packages/FSharp.Core/)*
 
 ### VB.NET
 
@@ -63,59 +80,47 @@ End Sub
 
 ```vbnet
 <DllExport>
-Public Shared Function hello(ByVal ptr As IntPtr) As Integer
+Public Shared Function apply(ByVal ptr As IntPtr) As Integer
     Return 0
 End Function
 ```
 
-You can also define specific calling convention and custom name:
-
 ```vbnet
 <DllExport("Init", CallingConvention.Cdecl)>
-' __cdecl is the default calling convention for our library as and for C and C++ programs
 <DllExport(CallingConvention.StdCall)>
 <DllExport("MyFunc")>
 ```
-
-See also [**complete** examples](https://github.com/3F/DllExport/wiki/Examples#complete-examples), like 🗎 [Basic communication with managed .NET libraries from unmanaged native C++](https://github.com/3F/Examples/tree/master/DllExport/BasicExport)
 
 ## Namespaces
 
 You can configure our tool for any related namespaces in your projects for some additional purpose or just for your convenience in your work.
 
-**It's safe** because the final modified .net module (.dll or .exe) **will not contain** any links with our libraries.
-
-The most standardized namespace is `System.Runtime.InteropServices`. However, we recommend to isolate this within the individual project for future incompatible modification from Microsoft.
+**It's safe** because the final modified .NET module (.dll or .exe) **will not contain** any links with our libraries.
 
 ## About data types
 
-Since this operates under P/Invoke, you need only primitive/scalar types. It will be used anyway through internal marshaling, however, non-scalar types can require additional handling like for managed strings.
+Only primitive/scalar types since this operates under P/Invoke. In any case it will be used through internal marshaling, but non-scalar types may require additional handling as for managed strings.
 
-About **default marshaling** behavior you can read here:
-* https://docs.microsoft.com/en-us/dotnet/framework/interop/default-marshaling-behavior
+About **default marshaling** behavior you can read here: https://docs.microsoft.com/en-us/dotnet/framework/interop/default-marshaling-behavior
 
-So you can try to use [MarshalAsAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.interopservices.marshalasattribute), e.g.: `[MarshalAs(UnmanagedType...`. Or try to use only **scalar types** in arguments/return value for your happy using. It's more powerful way to control anything. And it's enough for work **with any types**, like:
+You can also try to manually use [MarshalAs](https://docs.microsoft.com/en-us/dotnet/api/system.runtime.interopservices.marshalasattribute) attribute.
 
-* Pointer to allocated data for any complex types if you need. ~ `IntPtr` instead of `String`.
+However, scalar types in arguments/return value are a more powerful way to control anything. And this is enough to work **with any types** like a pointer to allocated data. Means ~ `IntPtr` instead of `String` etc.
 
-Here, you can also find how to use any structures and strings: https://www.youtube.com/watch?v=QXMj9-8XJnY (wiki: 🗎 [Complex types and Strings](Examples-Part-2)).
-
-**Related:**
-
-* [Examples Part-1](Examples-Part-1)
-* **[Examples Part-2](Examples-Part-2)**
-* [Conari](https://github.com/3F/Conari)
+Here you can also find how to use any complex types like structures, or strings: https://www.youtube.com/watch?v=QXMj9-8XJnY (wiki: 🗎 [Complex types and Strings](Examples-Part-2)).
 
 ## When Conari can help you
 
-It was developed for work with any data from unmanaged memory (including native or binary data from the heap) so it can help together with DllExport i.e. even if you have unmanaged host side that will communicate with CLR. *You can even access to complex types like structures without their declaration at all.*
+Designed to work with any data from unmanaged memory (including native or binary data from the heap). That's why it can actively help together with .NET DllExport even if you have unmanaged host side to communicate with CLR.
 
-It also contains different wrappers for types like unmanaged structures, unmanaged strings, and so on. See related screencasts.
+*[[?]](https://github.com/3F/Conari/issues/2) You can even access to complex types like structures without their declaration at all.*
 
-This is an dynamic way of doing something with any pe-modules (exe, dll) when CLR is host side.
+Conari also provides various wrappers for types like unmanaged structures, unmanaged strings, and so on. And this is an dynamic way of doing something with any pe-modules (exe, dll) when CLR is host side.
 
-* [https://github.com/3F/Conari](https://github.com/3F/Conari)
+[https://github.com/3F/Conari](https://github.com/3F/Conari)
+
+In Pre-proc tab you can even integrate Conari inside your final modules (no extra .dlls etc) in "one click": https://github.com/3F/DllExport/wiki/PreProc#conari-support
 
 ## Examples
 
-* Our examples are waiting you, here: [ [Examples](Examples) ]
+Our examples are waiting for you [ [here](Examples) ]
