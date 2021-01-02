@@ -22,7 +22,7 @@ Welcome to the .NET DllExport wiki!
   * 🗎 [C++ ❤ C#. Part-1](Examples-Part-1) ([[+]📹](https://www.youtube.com/watch?v=9Hyg3_WE9Ks))
   * 🗎 [Complex types and Strings. Part-2](Examples-Part-2) ([[+]📹](https://www.youtube.com/watch?v=QXMj9-8XJnY))
   * 🗊 [Complete Examples](https://github.com/3F/Examples)
-* 🗎 [How to Debug .NET DllExport](Debug-.NET-DllExport.md)
+* 🗎 [How to Debug .NET DllExport](Debug-.NET-DllExport)
 
 `🗔`
 

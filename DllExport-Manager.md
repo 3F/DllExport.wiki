@@ -215,12 +215,12 @@ DllExport -action Configure -pkg-link {url_to_nupkg}
 
 ## Console
 
-Copy of **v1.7.3.58831+9a4bc51**
+Copy of **v1.7.4.29858+c1cc52f**
 
 ```
-.NET DllExport v1.7.3.58831+9a4bc51
+.NET DllExport v1.7.4.29858+c1cc52f
 Copyright (c) 2009-2015  Robert Giesecke
-Copyright (c) 2016-2020  Denis Kuzmin [ x-3F@outlook.com ] GitHub/3F
+Copyright (c) 2016-2021  Denis Kuzmin <x-3F@outlook.com> github/3F
 
 MIT License
 https://github.com/3F/DllExport
@@ -230,59 +230,60 @@ Based on hMSBuild, MvsSln, +GetNuTool: https://github.com/3F
 Usage: DllExport [args to DllExport] [args to GetNuTool] [args to hMSBuild]
 ------
 
-Arguments:
-----------
- -action {type} - Specified action for Wizard. Where {type}:
-      * Configure - To configure DllExport for specific projects.
-      * Update    - To update pkg reference for already configured projects.
-      * Restore   - To restore configured DllExport.
-      * Export    - To export configured projects data.
-      * Recover   - To re-configure projects via predefined/exported data.
-      * Unset     - To unset all data from specified projects.
-      * Upgrade   - Aggregates an Update action with additions for upgrading.
+Arguments
+---------
+-action {type} - Specified action for Wizard. Where {type}:
+  * Configure - To configure DllExport for specific projects.
+  * Update    - To update pkg reference for already configured projects.
+  * Restore   - To restore configured DllExport.
+  * Export    - To export configured projects data.
+  * Recover   - To re-configure projects via predefined/exported data.
+  * Unset     - To unset all data from specified projects.
+  * Upgrade   - Aggregates an Update action with additions for upgrading.
 
- -sln-dir {path}    - Path to directory with .sln files to be processed.
- -sln-file {path}   - Optional predefined .sln file to be processed.
- -metalib {path}    - Relative path to meta library.
- -metacor {path}    - Relative path to meta core library.
- -dxp-target {path} - Relative path to entrypoint wrapper of the main core.
- -dxp-version {num} - Specific version of DllExport. Where {num}:
-      * Versions: 1.6.6 ...
-      * Keywords:
-        `actual` - Unspecified local/latest remote version;
-                   ( Only if you know what you are doing )
+-sln-dir {path}    - Path to directory with .sln files to be processed.
+-sln-file {path}   - Optional predefined .sln file to be processed.
+-metalib {path}    - Relative path to meta library.
+-metacor {path}    - Relative path to meta core library.
+-dxp-target {path} - Relative path to entrypoint wrapper of the main core.
+-dxp-version {num} - Specific version of DllExport. Where {num}:
+  * Versions: 1.7.3 ...
+  * Keywords:
+    `actual` - Unspecified local/latest remote version;
+               ( Only if you know what you are doing )
 
- -msb {path}           - Full path to specific msbuild.
- -hMSBuild {args}      - Access to hMSBuild tool (packed) https://github.com/3F/hMSBuild
- -packages {path}      - A common directory for packages.
- -server {url}         - Url for searching remote packages.
- -proxy {cfg}          - To use proxy. The format: [usr[:pwd]@]host[:port]
- -pkg-link {uri}       - Direct link to package from the source via specified URI.
- -force                - Aggressive behavior, e.g. like removing pkg when updating.
- -mgr-up               - Updates this manager to version from '-dxp-version'.
- -wz-target {path}     - Relative path to entrypoint wrapper of the main wizard.
- -pe-exp-list {module} - To list all available exports from PE32/PE32+ module.
- -eng                  - Try to use english language for all build messages.
- -GetNuTool {args}     - Access to GetNuTool (integrated) https://github.com/3F/GetNuTool
- -debug                - To show additional information.
- -version              - Displays version for which (together with) it was compiled.
- -build-info           - Displays actual build information from selected DllExport.
- -help                 - Displays this help. Aliases: -help -h
+-msb {path}           - Full path to specific msbuild.
+-hMSBuild {args}      - Access to hMSBuild tool (packed) https://github.com/3F/hMSBuild
+-packages {path}      - A common directory for packages.
+-server {url}         - Url for searching remote packages.
+-proxy {cfg}          - To use proxy. The format: [usr[:pwd]@]host[:port]
+-pkg-link {uri}       - Direct link to package from the source via specified URI.
+-force                - Aggressive behavior, e.g. like removing pkg when updating.
+-no-mgr               - Do not use DllExport.bat for automatic restore the remote package.
+-mgr-up               - Updates DllExport.bat to version from '-dxp-version'.
+-wz-target {path}     - Relative path to entrypoint wrapper of the main wizard.
+-pe-exp-list {module} - To list all available exports from PE32/PE32+ module.
+-eng                  - Try to use english language for all build messages.
+-GetNuTool {args}     - Access to GetNuTool (integrated) https://github.com/3F/GetNuTool
+-debug                - To show additional information.
+-version              - Displays version for which (together with) it was compiled.
+-build-info           - Displays actual build information from selected DllExport.
+-help                 - Displays this help. Aliases: -help -h
 
-Flags:
-------
+Flags
+-----
  __p_call - To use the call-type logic when invoking DllExport.bat
 
-Samples:
---------
- DllExport -action Configure -force -pkg-link http://host/v1.6.6.nupkg
- DllExport -action Restore -sln-file "Conari.sln"
- DllExport -proxy guest:1234@10.0.2.15:7428 -action Configure
+Samples
+-------
+DllExport -action Configure -force -pkg-link http://host/v1.7.3.nupkg
+DllExport -action Restore -sln-file "Conari.sln"
+DllExport -proxy guest:1234@10.0.2.15:7428 -action Configure
 
- DllExport -mgr-up -dxp-version 1.6.6
- DllExport -action Upgrade -dxp-version 1.6.6
+DllExport -mgr-up -dxp-version 1.7.3
+DllExport -action Upgrade -dxp-version 1.7.3
 
- DllExport -GetNuTool /p:ngpackages="Conari;regXwild"
- DllExport -pe-exp-list bin\Debug\regXwild.dll
+DllExport -GetNuTool /p:ngpackages="Conari;regXwild"
+DllExport -pe-exp-list bin\Debug\regXwild.dll
 ```
 
