@@ -1,243 +1,227 @@
 
-# [`DllExport`](https://3F.github.io/DllExport/releases/latest/manager/)` -h`
+# [`DllExport`](https://3F.github.io/DllExport/releases/latest/manager/)`-help`
 
-We finally changed distribution of our packages starting with 1.6 release.
+Note the manager from a regular CI build points to a *stable public* package which was based on. Control it using `-server` or `-pkg-link` keys or use generated *offline* packages.
 
-Now you can easily use our tool via lightweight embeddable manager for all your amazing things.
+### Servers and packages
 
-### CI builds
+Since DllExport Manager is based on [hMSBuild](https://github.com/3F/hMSBuild) (built-in +-\> [GetNuTool](https://github.com/3F/GetNuTool)) you can configure and control distribution easily using `-server` and `-pkg-link` keys.
 
-Please note, the manager from any CI builds (not beta) will point to **stable public** package that was based on. Thus, you need to specify custom package via `-server` or `-pkg-link`. Or please use offline packages. To be sure: `-build-info` will point to related sha1 commit.
+For both commands you must specify either hostname or IPv4 or IPv6 (via square brackets, like  `http://[::1]`) for specified protocol:
 
-### URIs. Remote and local servers
+* Over http: `http://`server/, `https://`server/
+* Over ftp: `ftp://`server/, `ftp://`usr@server/, `ftp://`usr:pwd@server/
+* Over URL File Format: `file:///`D:/path/
 
-Our manager provides two important keys to control the sources for packages: `-server` and `-pkg-link`.
+The key `-pkg-link` allows direct linking to package without nuget server, for example:
 
-For both commands, you must specify either hostname or IPv4 or IPv6 (via square brackets, like  `http://[::1]`) for specified protocol:
-
-Over http:
-
-* `http://`server/
-* `https://`server/
-
-Over ftp:
-
-* `ftp://`server/
-* `ftp://`usr@server/
-* `ftp://`usr:pwd@server/
-
-Over URL File Format:
-
-* `file:///`D:/path/
-
-
-The default server for our packages (at July 2018): https://www.nuget.org/
-
-But you can also use `-pkg-link` for direct linking to packages without nuget server:
-
-```
-DllExport -action Configure -pkg-link <link_to_.nupkg>
+```bat
+DllExport -pkg-link <link_to_.nupkg>
 ```
 
-Also, some keys (like `-pkg-link`) may support local paths:
-
-```
-DllExport -action Configure -pkg-link D:/path/DllExport.1.6.2.nupkg
-```
-
-Possible format:
+It also supports local paths:
 
 * absolute: `D:/path/`, `D:\path\`, `D:\\path\\`, ...
 * relative: `../path/`, `..\..\path\`,  ...
 
-### Offline versions
+For example:
+```bat
+DllExport -pkg-link D:/path/DllExport.1.8.0.nupkg
+```
 
-We're providing also configured an offline version that's already ready for you projects without internet connection at all.
+#### Proxy
 
-Just unpack the contents of the archive into solution folder. Then follow the same steps as for the regular version.
-
-Please note:
-
-* Some commands that are related to online version cannot be applied to offline package.
-* Offline version distributed as `.zip` archive with common compression by `Deflate` algorithm. The name will contain the 'offline' word.
-
-## Proxy
-
-[ v1.6.1+ ]
-
-Use `-proxy` key to configure connection via proxy server.
-
-The common format: 
+Use `-proxy` (1.6.1+) key to set up communication via a proxy server using the following format:
 
 ```
 [usr[:pwd]@]host[:port]
 ```
 
-Samples:
+For example:
 
 * -proxy `10.0.2.15` ...
-* -proxy `10.0.2.15:7428` ...
-* -proxy `guest@10.0.2.15:7428` ...
 * -proxy `guest:1234@10.0.2.15:7428` ...
 
+#### Offline versions
 
-## DllExport_Configure.bat
+[Modern releases](https://github.com/3F/DllExport/releases) provides *offline versions* in addition to typical use. The *offline versions* are not requires internet connection at all. Everything was configured to use it in local builds or such.
 
-*DllExport_Configure.bat file is **(Obsolete)** and will not be distributed officially after 1.6.2*
+But please note: **this is not recommended** as you need to keep the entire package (.dll, .exe, ...) permanently with your project and manually monitor and upgrade up to future releases etc.
 
-It was simple `-action Configure` command for your convenience [[?](https://github.com/3F/DllExport/issues/96)]. Feel free to remove it if you still have this.
+But if you prefer it this way: Unpack all from [latest](https://github.com/3F/DllExport/releases/latest/) ***offline***.*DllExport...zip* (*Deflate* compression algorithm) into solution folder; Then follow the same steps as for the regular version (some commands related to online version cannot be applied to offline package).
 
-## Basic Commands
+## Keys and options
 
 `-action Configure` is the default action for 1.6.3+ [[?](https://github.com/3F/DllExport/issues/96)].
 
 ### Configuring projects
 
-* To install/uninstall or to reconfigure your projects:
+To install/uninstall or to reconfigure your projects:
 
-```
-DllExport -action Configure [{server/version/pkg-link}]
+```bat
+DllExport -action Configure [server|version|pkg-link]
 ```
 
-More details and options (screencast): https://www.youtube.com/watch?v=sBWt-KdQtoc
+Details and options (screencast): https://www.youtube.com/watch?v=sBWt-KdQtoc
 
 ### Updating
 
-* To update already configured version by the new package:
+Note: starting with 1.7-RC you can also use [GUI updater](https://github.com/3F/DllExport/issues/109#issuecomment-578429645)
 
-```
-DllExport -action Update [{server/version/pkg-link}]
-```
+To update an already configured version with a new package:
 
-Note: `-action Update {..keys..}` will also add this keys when restoring for build. You also can, for example: `-force`, `-mgr-up` ...
-
-* Force upgrading together with manager (**recommended**):
-
-```
-DllExport -action Upgrade [{server/version/pkg-link}]
+```bat
+DllExport -action Update [server|version|pkg-link]
 ```
 
-For example: [`DllExport`](https://3f.github.io/DllExport/releases/latest/manager/)` -action Upgrade -dxp-version 1.7.0` 
+Note: some keys like `-force`, `-mgr-up`, ... will also be saved for *Restore* cases with the default (or predefined) keys. This is why it may be preferable to use the `Upgrade` action instead of `Update`.
 
+Force upgrading together with manager (**recommended** by default):
 
-### Restoring remote package
-
-* To manually restore package (**It should be automatically** restored by any Build operation for your configured projects. But if you need, use this):
+```bat
+DllExport -action Upgrade [server|version|pkg-link]
 ```
+
+For example: [`DllExport`](https://3F.github.io/DllExport/releases/latest/manager/)`-action Upgrade -dxp-version 1.8.0` 
+
+### Restoring package
+
+To manually restore package (restored **automatically** during any build operation by \*default):
+```bat
 DllExport -action Restore
 ```
 
-*You can also find our `offline` versions from releases.*
+\*To disable automatic restoring during build, configure with `-no-mgr`.
 
-### Receiving new package version
+### Force receiving new package
 
-Please note: For actual receiving, you should remove old used package (e.g. ~ `rmdir /S/Q packages\DllExport`) before new. Otherwise, it will be still used as an cached package for your new commands. 
+All received packages are cached by default. This is a feature of [GetNuTool](https://github.com/3F/GetNuTool).
 
-* Use `-build-info` & `-version` key to be sure.
-* **v1.6.1+** Also provides `-force` key to remove it automatically, for example:
+In case you want to get the same (by number or ID) version with another build, you should first delete the cached. For example: `rmdir /S/Q packages\DllExport`.
 
+
+Starting with **1.6.1+** you can use `-force` key to remove it automatically, for example:
+
+```bat
+DllExport -mgr-up -force -dxp-version 1.8.0
 ```
-DllExport -mgr-up -force -dxp-version 1.6.6
-```
+
+Use `-build-info` & `-version` keys to understanding what is actually being used at the moment.
 
 ### Automation
 
-[ v1.6.1+ ] Provides additional actions for portable configuration, for recover broken references, and for some other related automation.
-
-* `Export / Recover / Unset`
+DllExport 1.6.1+ provides also `Export / Recover / Unset` actions for more portable and self-repairing configuration. This helps to achieve even more flexibility, such as in build systems with CMake, perform backups, and also quickly automatically fix broken references and other related to automation things.
 
 #### External storage
 
-Initial v1.6 already provides optional external storage for your configuration data and more.
-This should be placed into solution folder as an `.net.dllexport.targets` file after selecting related option from `-action Configure`.
-
-Modern v1.6.1+ now also provides `-action Export` to generate or update this file from console.
+(optional) To manually prepare external storage use: `DllExport -action Configure` - [Data] - select `.net.dllexport.targets`. After that, configure what you need for your project, and then [Apply]. In order to return it back, select `Project files (.csproj, ...).
 
 #### -action Export
 
-This action will create or update you external storage that was described above. 
+The action will create a new or update an existing external storage that was described above.
 
-```
+```bat
 DllExport -action Export
 ```
 
-*This command is also required for old config from 1.6 version if you plan to use together with `Recover` or `Unset` actions.*
-
 #### -action Recover
 
-Will try to recover one or more missed references with your projects by external storage. For non-configured solution it can be considered as an **Import feature.**
+The action will attempt to restore all missing references in your projects using the external storage described above.
 
-```
+For a pure unconfigured solution this should be considered as an **Import** feature.
+
+To recover or re-configure projects using links to external storage:
+
+```bat
 DllExport -action Recover
 ```
 
-*Please read about [External storage](#external-storage) above before using this command.*
+1.8+ To recover or re-configure projects to initial setup (project files .csproj etc.):
+
+```bat
+DllExport -action RecoverInit
+```
 
 #### -action Unset
 
-Removing/Disabling our tool and its references with your specified projects by external storage.
-However, this will not affect the external storage itself. Thus, you can still use this for `Recover` action.
+The action will uninstall *DllExport* tool for specific projects according to external storage that was described above.
 
-```
+This will not affect the external storage itself that means after you will be able to use it again with `Recover` actions.
+
+```bat
 DllExport -action Unset
 ```
 
-*Please read about [External storage](#external-storage) above before using this command.*
+## Built-in hMSBuild & GetNuTool
 
-## Samples
+Modern DllExport 1.8 contains built-in hMSBuild (with built-in GetNuTool) which helps to solve a whole range of tasks as a single solution. To access it:
 
-### Updating to specific version from nuget server
-
-
-* To update package for already configured projects:
-
-```
-DllExport -action Update -dxp-version 1.6.6 
+```bat
+DllExport -GetNuTool {arguments to GetNuTool}
+DllExport -hMSBuild {arguments to hMSBuild}
 ```
 
-* Force upgrading together with manager (**recommended**):
+Use `DllExport -hMSBuild -help` or visit [its page](https://github.com/3F/hMSBuild/?tab=readme-ov-file#why-hmsbuild). The documentation for GetNuTool is [here](https://github.com/3F/GetNuTool?tab=readme-ov-file#why-getnutool).
 
-```
-DllExport -action Upgrade -dxp-version 1.6.6
-```
+For example, [build_and_run.cmd](https://github.com/3F/Examples/tree/master/DllExport/BasicExport) from [BasicExport](https://github.com/3F/Examples/tree/master/DllExport/BasicExport):
 
-* To update only manager:
-
-```
-DllExport -mgr-up -dxp-version 1.6.6
+```bat
+call .\DllExport -hMSBuild -t:restore -t:Build ~c Debug ~p x64
+cd bin\x64\Debug\ & cls & UnmanagedCppConsole.exe & dir & pause
 ```
 
-### To configure via custom package for -pkg-link
+To configure events-actions for projects using vsSolutionBuildEvent:
 
+> DllExport -GetNuTool vsSolutionBuildEvent/1.16.1:../SDK & SDK\GUI
+
+etc.
+
+## Examples
+
+### Upgrade to a specific official version
+
+To update DllExport version up to 1.8.0 for already configured projects together with manager:
+
+```bat
+DllExport -action Upgrade -dxp-version 1.8.0
 ```
-DllExport -action Configure -pkg-link {url_to_nupkg}
+
+To update manager up to 1.8.0 then configure in the Wizard:
+
+```bat
+DllExport -mgr-up -dxp-version 1.8.0
+```
+
+### To configure using custom package via -pkg-link
+
+```bat
+DllExport -pkg-link https://ci.appveyor.com/api/buildjobs/bbpuyu6crqjrmfny/artifacts/bin/Release/DllExport.1.7.4.nupkg
 ```
 
 ## Console
 
-Copy of **v1.7.4.29858+c1cc52f**
+Copy of **1.8+f4deb0e**
 
 ```
-.NET DllExport v1.7.4.29858+c1cc52f
+.NET DllExport 1.8.0.17264+f4deb0e
 Copyright (c) 2009-2015  Robert Giesecke
-Copyright (c) 2016-2021  Denis Kuzmin <x-3F@outlook.com> github/3F
+Copyright (c) 2016-2025  Denis Kuzmin <x-3F@outlook.com> github/3F
 
 MIT License
 https://github.com/3F/DllExport
-Based on hMSBuild, MvsSln, +GetNuTool: https://github.com/3F
 
 
-Usage: DllExport [args to DllExport] [args to GetNuTool] [args to hMSBuild]
-------
+Usage: DllExport [keys] or built-in [-GetNuTool ... or -hMSBuild ...]
 
-Arguments
----------
+Keys
+----
 -action {type} - Specified action for Wizard. Where {type}:
   * Configure - To configure DllExport for specific projects.
   * Update    - To update pkg reference for already configured projects.
   * Restore   - To restore configured DllExport.
   * Export    - To export configured projects data.
-  * Recover   - To re-configure projects via predefined/exported data.
+  * Recover   - To re-configure projects using predefined data.
+               `RecoverInit` to initial setup.
   * Unset     - To unset all data from specified projects.
   * Upgrade   - Aggregates an Update action with additions for upgrading.
 
@@ -247,43 +231,45 @@ Arguments
 -metacor {path}    - Relative path to meta core library.
 -dxp-target {path} - Relative path to entrypoint wrapper of the main core.
 -dxp-version {num} - Specific version of DllExport. Where {num}:
-  * Versions: 1.7.3 ...
+  * Versions: 1.7.4 ...
   * Keywords:
     `actual` - Unspecified local/latest remote version;
                ( Only if you know what you are doing )
 
--msb {path}           - Full path to specific msbuild.
--hMSBuild {args}      - Access to hMSBuild tool (packed) https://github.com/3F/hMSBuild
+-msb {path}           - Full path to specific MSBuild Tools.
+-hMSBuild {args}      - Access to hMSBuild (built-in) https://github.com/3F/hMSBuild
 -packages {path}      - A common directory for packages.
 -server {url}         - Url for searching remote packages.
 -proxy {cfg}          - To use proxy. The format: [usr[:pwd]@]host[:port]
 -pkg-link {uri}       - Direct link to package from the source via specified URI.
 -force                - Aggressive behavior, e.g. like removing pkg when updating.
--no-mgr               - Do not use DllExport.bat for automatic restore the remote package.
--mgr-up               - Updates DllExport.bat to version from '-dxp-version'.
+-no-mgr               - Do not use DllExport for automatic restore the remote package.
+-mgr-up               - Updates DllExport to version from '-dxp-version'.
 -wz-target {path}     - Relative path to entrypoint wrapper of the main wizard.
--pe-exp-list {module} - To list all available exports from PE32/PE32+ module.
+-pe {args}            - To work with PE32/PE32+ module. -pe -help
 -eng                  - Try to use english language for all build messages.
--GetNuTool {args}     - Access to GetNuTool (integrated) https://github.com/3F/GetNuTool
+-GetNuTool {args}     - Access to GetNuTool (built-in) https://github.com/3F/GetNuTool
 -debug                - To show additional information.
 -version              - Displays version for which (together with) it was compiled.
 -build-info           - Displays actual build information from selected DllExport.
--help                 - Displays this help. Aliases: -help -h
+-help                 - Displays this help. Aliases: -help -h /h -? /?
 
 Flags
 -----
- __p_call - To use the call-type logic when invoking DllExport.bat
+ __p_call - To use the call-type logic when invoking DllExport
 
 Samples
 -------
-DllExport -action Configure -force -pkg-link http://host/v1.7.3.nupkg
+DllExport -action Configure -force -pkg-link https://host/v1.7.4.nupkg
 DllExport -action Restore -sln-file "Conari.sln"
 DllExport -proxy guest:1234@10.0.2.15:7428 -action Configure
+DllExport -pe -list-all -hex -i bin\regXwild.dll
 
-DllExport -mgr-up -dxp-version 1.7.3
-DllExport -action Upgrade -dxp-version 1.7.3
+DllExport -mgr-up -dxp-version 1.7.4
+DllExport -action Upgrade -dxp-version 1.7.4
 
-DllExport -GetNuTool /p:ngpackages="Conari;regXwild"
-DllExport -pe-exp-list bin\Debug\regXwild.dll
+DllExport -GetNuTool "Conari;regXwild;Fnv1a128"
+DllExport -hMSBuild ~x ~c Release
+DllExport -GetNuTool vsSolutionBuildEvent/1.16.1:../SDK & SDK\GUI
 ```
 

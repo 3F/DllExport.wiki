@@ -7,8 +7,7 @@ Welcome to the .NET DllExport wiki!
 
 `🗎`
 
-* 🗎 [Quick start](Quick-start) ([[+]📹](https://www.youtube.com/watch?v=sBWt-KdQtoc))
-  * 🗎 [Configuring the projects](Quick-start#configuring-the-projects)
+* 🗎 [Quick start](Quick-start)
   * 🗎 [First function](Quick-start#to-start-export)
   * 🗎 [About data types](Quick-start#about-data-types)
 * 🗎 **[.Net Core](.Net-Core)**
@@ -19,9 +18,6 @@ Welcome to the .NET DllExport wiki!
   * 🗎 Alternative to [AssemblyResolve](PreProc#alternative-to-assemblyresolve)
 * 🗎 [Post-processing](PostProc)
 * 🗎 **[Examples](Examples)**
-  * 🗎 [C++ ❤ C#. Part-1](Examples-Part-1) ([[+]📹](https://www.youtube.com/watch?v=9Hyg3_WE9Ks))
-  * 🗎 [Complex types and Strings. Part-2](Examples-Part-2) ([[+]📹](https://www.youtube.com/watch?v=QXMj9-8XJnY))
-  * 🗊 [Complete Examples](https://github.com/3F/Examples)
 * 🗎 [How to Debug .NET DllExport](Debug-.NET-DllExport)
 
 `🗔`

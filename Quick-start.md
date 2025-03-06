@@ -1,35 +1,28 @@
 
-## Configuring the projects
+Configure projects in seconds through [**DllExport manager**](DllExport-Manager). 
 
-Starting with v1.6 you can configure projects in a few seconds by the following steps below through [our manager](DllExport-Manager). 
+Set it up like:
 
-*Detailed* first configuring looks like:
-
-1. [**Get this**](https://3F.github.io/DllExport/releases/latest/manager/) (~20 Kbytes) into solution folder. Then, just [Click it] *(or [command this](https://github.com/3F/DllExport/wiki/DllExport-Manager#configuring-projects))*
+1. [**Get this**](https://3F.github.io/DllExport/releases/latest/manager/) (~28 Kbytes) into solution folder. Then [Click it] *(or [command this](DllExport-Manager#configuring-projects))*
 2. Select preferred projects to install and configure what you need.
-3. (optional) Define external storage to get [more automation](https://github.com/3F/DllExport/wiki/DllExport-Manager#automation).
+3. (optional) Define external storage to get [more automation](DllExport-Manager#automation).
 4. Click [Apply].
 
-**Now you're ready** to [export](#to-start-export).
+Now you're **ready** to [export](#to-start-export).
 
 Still not sure? See **[Various cases in a few steps (Screencast) 📹](https://www.youtube.com/watch?v=sBWt-KdQtoc)**
 
-To Upgrade Version, use [this command](DllExport-Manager#Updating). Or starting with 1.7-RC you can also use GUI updater. [[?]](https://github.com/3F/DllExport/issues/109#issuecomment-578429645)
-
 ## .NET Core
 
-Our **.NET DllExport** is [ready](.Net-Core) for 🗎 [.Net Core](.Net-Core) projects starting with 1.7. [[?]](.Net-Core)
+**.NET DllExport** is ready for 🗎 [.Net Core](.Net-Core) projects starting with 1.7
 
 ## To start export
 
-* 🗎 [Basic examples for C++ and C#](Examples-Part-1)
-* 🗎 [Complex types and Strings ](Examples-Part-2)
+To export something just add `[DllExport]` attribute for any **static** methods your want to export. You can also override the calling convention and specify a custom function name if you need.
 
-To export something just define `DllExport` attribute for your favorite **static** methods. You can also define specific calling convention and custom name.
+⚠ // **Cdecl** is the default calling convention for [.NET DllExport](https://github.com/3F/DllExport)
 
-⚠ // __cdecl is the default calling convention for our .NET DllExport
-
-🧪 Play with [**demo project**](https://github.com/3F/Examples/tree/master/DllExport/BasicExport) (host: unmanaged C++)
+🧪 Play with [**demo project**](https://github.com/3F/Examples/tree/master/DllExport/BasicExport) (native C++). More examples are waiting for you [**here**](Examples)
 
 ### C#
 
@@ -44,9 +37,9 @@ public static int apply(IntPtr ptr) => 0;
 ```
 
 ```csharp
-[DllExport("Init", CallingConvention.Cdecl)]
+[DllExport("Init", CallingConvention.StdCall)]
 [DllExport(CallingConvention.StdCall)]
-[DllExport("MyFunc")]
+[DllExport("MyFunc")] // Cdecl
 ```
 
 ### F#
@@ -62,9 +55,9 @@ static member apply(ptr: nativeint): int = 0
 ```
 
 ```fsharp
-[<DllExport("Init", CallingConvention.Cdecl)>]
+[<DllExport("Init", CallingConvention.StdCall)>]
 [<DllExport(CallingConvention.StdCall)>]
-[<DllExport("MyFunc")>]
+[<DllExport("MyFunc")>] // Cdecl
 ```
 
 *[Merge](https://github.com/3F/DllExport/wiki/PreProc#alternative-to-assemblyresolve) or provide [FSharp.Core module](https://www.nuget.org/packages/FSharp.Core/)*
@@ -86,9 +79,9 @@ End Function
 ```
 
 ```vbnet
-<DllExport("Init", CallingConvention.Cdecl)>
+<DllExport("Init", CallingConvention.StdCall)>
 <DllExport(CallingConvention.StdCall)>
-<DllExport("MyFunc")>
+<DllExport("MyFunc")> ' Cdecl
 ```
 
 ## Namespaces
@@ -109,18 +102,42 @@ However, scalar types in arguments/return value are a more powerful way to contr
 
 Here you can also find how to use any complex types like structures, or strings: https://www.youtube.com/watch?v=QXMj9-8XJnY (wiki: 🗎 [Complex types and Strings](Examples-Part-2)).
 
-## When Conari can help you
+## Conari
 
-Designed to work with any data from unmanaged memory (including native or binary data from the heap). That's why it can actively help together with .NET DllExport even if you have unmanaged host side to communicate with CLR.
+.NET DllExport relies partly on [Conari](https://github.com/3F/Conari) which helps to work with any data from unmanaged memory (including native or binary data from the heap) and even accessing to complex types like structures without their declaration at all.
 
-*[[?]](https://github.com/3F/Conari/issues/2) You can even access to complex types like structures without their declaration at all.*
+But Conari can also help for both cases when you have managed and unmanaged host side to communicate between.
 
-Conari also provides various wrappers for types like unmanaged structures, unmanaged strings, and so on. And this is an dynamic way of doing something with any pe-modules (exe, dll) when CLR is host side.
+For example,
 
-[https://github.com/3F/Conari](https://github.com/3F/Conari)
+[`[⏯]`](https://github.com/3F/DllExport/blob/master/src/DllExport/assets/NetfxAsset/Basic.cs)
 
-In Pre-proc tab you can even integrate Conari inside your final modules (no extra .dlls etc) in "one click": https://github.com/3F/DllExport/wiki/PreProc#conari-support
+```csharp
+[DllExport] // DllExportModifiedClassLibrary.dll
+public static IntPtr callme(TCharPtr str, IntPtr structure)
+{
+    if(str != "Hello world!") return IntPtr.Zero;
 
-## Examples
+    structure.Native().f<int>("x", "y").build(out dynamic v);
+    if(v.x > v.y)
+    {
+        structure.Access().write<int>(8);
+    }
+    return new NativeArray<int>(-1, v.x, 1, v.y);
+}
+```
 
-Our examples are waiting for you [ [here](Examples) ]
+[`[⏯]`](https://github.com/3F/DllExport/blob/master/src/DllExport/UnitedTest/NetfxAssetBasicTest.cs)
+
+```csharp
+... // host side via C/C++, Java, Rust, Python, ... or even same dotnet C#
+using NativeString<TCharPtr> ns = new("Hello world!");
+using NativeStruct<Arg> nstruct = new(new Arg() { x = 7, y = 5 });
+
+using dynamic l = new ConariX("DllExportModifiedClassLibrary.dll");
+IntPtr ptr = l.callme<IntPtr>(ns, nstruct);
+
+using NativeArray<int> nr = new(4, ptr); // (nstruct.Data.x == 8) != (nr[1] == 7)
+```
+
+In [Pre-processing] tab you can optionally integrate Conari inside your final modules (no extra .dlls etc): https://github.com/3F/DllExport/wiki/PreProc#conari-support
