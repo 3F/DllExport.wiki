@@ -28,7 +28,7 @@ However, the project itself does not yet support other platforms. Because we use
 
 ## Does DllExport support NuGet somehow ?
 
-Maybe. But NuGet features are not guaranteed (tl;dr something may not work or not work properly)
+Most likely yes. But NuGet features are not guaranteed (tl;dr something may not work or not work properly)
 
 ## What is or Where is DllExport_Configure.bat ?
 

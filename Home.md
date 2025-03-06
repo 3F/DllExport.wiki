@@ -7,7 +7,7 @@ Welcome to the .NET DllExport wiki!
 
 `🗎`
 
-* 🗎 [Quick start](Quick-start)
+* 🚀 [Quick start](Quick-start)
   * 🗎 [First function](Quick-start#to-start-export)
   * 🗎 [About data types](Quick-start#about-data-types)
 * 🗎 **[.Net Core](.Net-Core)**
@@ -27,4 +27,4 @@ Welcome to the .NET DllExport wiki!
 
 `📂`
 
-* 📢 [Q/A](https://github.com/3F/DllExport/issues?q=is%3Aissue+label%3Aquestion)
+* 🔍 [Q / A](https://github.com/3F/DllExport/issues?q=is%3Aissue+label%3Aquestion)

@@ -1,21 +1,20 @@
 `🗎`
 
 * 🗎 [[Home]]
-* 🗎 [Quick start](Quick-start) ([+📹](https://www.youtube.com/watch?v=sBWt-KdQtoc))
-  * 🗎 [Configuring](Quick-start#configuring-the-projects)
+* 🚀 [Quick start](Quick-start)
   * 🗎 [First function](Quick-start#to-start-export)
   * 🗎 [Data types](Quick-start#about-data-types)
 * 🗎 **[.Net Core](.Net-Core)**
 * 🗎 [Export](Export)
 * 🗎 [Pre-processing](PreProc)
-  * 🗎 [Conari support](PreProc#conari-support)
-  * 🗎 [ILMerge & ILRepack support](PreProc#ilmerge-support)
+  * 🗎 [Conari](PreProc#conari-support)
+  * 🗎 [ILMerge & ILRepack](PreProc#ilmerge-support)
   * 🗎 [x][AssemblyResolve](PreProc#alternative-to-assemblyresolve)
 * 🗎 [Post-processing](PostProc)
 * 🗎 **[Examples](Examples)**
-  * 🗎 [C++ ❤ C#](Examples-Part-1) ([+📹](https://www.youtube.com/watch?v=9Hyg3_WE9Ks))
-  * 🗎 [String & struct](Examples-Part-2) ([+📹](https://www.youtube.com/watch?v=QXMj9-8XJnY))
-  * 🗊 [Complete Examples](https://github.com/3F/Examples)
+  * 🗎 [C++ and C#](Examples-Part-1) ([[+]📹](https://www.youtube.com/watch?v=9Hyg3_WE9Ks))
+  * 🗎 [string & struct](Examples-Part-2) ([[+]📹](https://www.youtube.com/watch?v=QXMj9-8XJnY))
+  * 🧪 [Demo](https://github.com/3F/Examples/tree/master/DllExport/BasicExport)
 
 `🗔`
 
