@@ -1,7 +1,7 @@
 
 Configure projects in seconds through [**DllExport manager**](DllExport-Manager). 
 
-Set it up like:
+Set it up like (once! you [**don't**](DllExport-Manager-Q-A#do-i-need-to-configure-every-time-when-build-is-started-) have to do this every time):
 
 1. [**Get this**](https://3F.github.io/DllExport/releases/latest/manager/) (~28 Kbytes) into solution folder. Then [Click it] *(or [command this](DllExport-Manager#configuring-projects))*
 2. Select preferred projects to install and configure what you need.

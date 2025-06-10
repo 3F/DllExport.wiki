@@ -16,21 +16,17 @@ https://github.com/3F/Conari/issues/11#issuecomment-625436847
 
 * https://github.com/3F/Conari
 
-#### ILMerge support
+#### ILMerge & ILRepack support
 
-Official ILMerge support:
-
-* https://github.com/dotnet/ILMerge
+* ILRepack: https://github.com/gluck/il-repack
+* ILMerge: https://github.com/dotnet/ILMerge
 
 ### Manual configuring (msbuild)
 
 Example: https://github.com/3F/DllExport/issues/40#issuecomment-593147220
 
 ```xml
-<!-- https://ko-fi.com/post/ILMerge-and-other-related-3rd-party-tool-for--NET-Y8Y71FVU4 -->
-
-...
-  <!-- For .NET DllExport 1.7 -->
+  <!-- For .NET DllExport 1.7 and newer -->
 
   <Target Name="Merging" BeforeTargets="DllExportMod">
     <Copy SourceFiles="$(DllExportMetaLibFullPath)" 
@@ -46,20 +42,20 @@ Example: https://github.com/3F/DllExport/issues/40#issuecomment-593147220
   </Target>
 
   <ItemGroup>
-    <PackageReference Include="Conari" Version="1.4.0" />
+    <PackageReference Include="Conari" Version="1.5.0" />
     <PackageReference Include="ilmerge" Version="3.0.29" />
-  </ItemGroup>  
-...
+  </ItemGroup>
 ```
 
 ### Alternative to AssemblyResolve
 
-As you should already know, an **AssemblyResolve** is one of the possible solutions for the problems with types when you observe `FileNotFoundException` and related, for example: 
+*AssemblyResolve* is one of the possible solutions to problems when you get an `FileNotFoundException` and related, for example:
 
+* [System.IO.FileLoadException: Could not resolve assemble "System.Text.Json ...](https://github.com/3F/DllExport/issues/247)
 * https://github.com/3F/DllExport/issues/154
 * https://github.com/3F/DllExport/issues/156
 * https://github.com/3F/Conari/issues/11
 
-Pre-processing with *ILMerge* is another way to achieve the same result without additional programming at all.
+Pre-processing with *ILMerge* or *ILRepack* is another way to achieve the same result without additional programming at all.
 
 Same for [Conari](#conari-support)

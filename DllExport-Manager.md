@@ -42,13 +42,14 @@ For example:
 * -proxy `10.0.2.15` ...
 * -proxy `guest:1234@10.0.2.15:7428` ...
 
-#### Offline versions
+#### Offline editions
 
-[Modern releases](https://github.com/3F/DllExport/releases) provides *offline versions* in addition to typical use. The *offline versions* are not requires internet connection at all. Everything was configured to use it in local builds or such.
+[Modern releases](https://github.com/3F/DllExport/releases) provides *offline editions* in addition to typical use. The *offline editions* are not requires internet connection at all. Everything was configured to use it in local builds or such.
 
 But please note: **this is not recommended** as you need to keep the entire package (.dll, .exe, ...) permanently with your project and manually monitor and upgrade up to future releases etc.
 
-But if you prefer it this way: Unpack all from [latest](https://github.com/3F/DllExport/releases/latest/) ***offline***.*DllExport...zip* (*Deflate* compression algorithm) into solution folder; Then follow the same steps as for the regular version (some commands related to online version cannot be applied to offline package).
+But if you prefer this way:
+* Unpack all from [latest](https://github.com/3F/DllExport/releases/latest/) ***offline***.*DllExport...zip* into solution folder; Then follow the same steps as if it were the main online tool (n. some commands related to online editions cannot be applied to offline editions).
 
 ## Keys and options
 
@@ -82,7 +83,7 @@ Force upgrading together with manager (**recommended** by default):
 DllExport -action Upgrade [server|version|pkg-link]
 ```
 
-For example: [`DllExport`](https://3F.github.io/DllExport/releases/latest/manager/)`-action Upgrade -dxp-version 1.8.0` 
+For example: [`DllExport`](https://3F.github.io/DllExport/releases/latest/manager/)`-action Upgrade -dxp-version 1.8.1` 
 
 ### Restoring package
 
@@ -103,7 +104,7 @@ In case you want to get the same (by number or ID) version with another build, y
 Starting with **1.6.1+** you can use `-force` key to remove it automatically, for example:
 
 ```bat
-DllExport -mgr-up -force -dxp-version 1.8.0
+DllExport -mgr-up -force -dxp-version 1.8.1
 ```
 
 Use `-build-info` & `-version` keys to understanding what is actually being used at the moment.
@@ -180,16 +181,16 @@ etc.
 
 ### Upgrade to a specific official version
 
-To update DllExport version up to 1.8.0 for already configured projects together with manager:
+To update DllExport version up to 1.8.1 for already configured projects together with manager:
 
 ```bat
-DllExport -action Upgrade -dxp-version 1.8.0
+DllExport -action Upgrade -dxp-version 1.8.1
 ```
 
-To update manager up to 1.8.0 then configure in the Wizard:
+To update manager up to 1.8.1 then configure in the Wizard:
 
 ```bat
-DllExport -mgr-up -dxp-version 1.8.0
+DllExport -mgr-up -dxp-version 1.8.1
 ```
 
 ### To configure using custom package via -pkg-link
@@ -200,10 +201,10 @@ DllExport -pkg-link https://ci.appveyor.com/api/buildjobs/bbpuyu6crqjrmfny/artif
 
 ## Console
 
-Copy of **1.8+f4deb0e**
+Copy of **1.8.1+c2d3cd1**
 
 ```
-.NET DllExport 1.8.0.17264+f4deb0e
+.NET DllExport 1.8.1.36569+c2d3cd1
 Copyright (c) 2009-2015  Robert Giesecke
 Copyright (c) 2016-2025  Denis Kuzmin <x-3F@outlook.com> github/3F
 
@@ -272,4 +273,3 @@ DllExport -GetNuTool "Conari;regXwild;Fnv1a128"
 DllExport -hMSBuild ~x ~c Release
 DllExport -GetNuTool vsSolutionBuildEvent/1.16.1:../SDK & SDK\GUI
 ```
-
